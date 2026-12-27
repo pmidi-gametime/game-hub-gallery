@@ -455,266 +455,12 @@ button {
 }
 
 /* ==========================================================================
-   Featured Spotlight Stage
-   ========================================================================== */
-
-.spotlight-section {
-  scroll-margin-top: 90px;
-  margin-bottom: 3.5rem;
-}
-
-.spotlight-frame {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  background: #0b0d14;
-  min-height: 520px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow:
-    0 30px 90px -28px rgba(0, 0, 0, 0.85),
-    0 0 80px -30px rgba(var(--accent-rgb), 0.3);
-  transition: box-shadow 650ms var(--ease-out), border-color 500ms ease;
-}
-
-.spotlight-frame.is-transitioning .spotlight-body {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.spotlight-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.spotlight-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.03);
-  transition: opacity 420ms ease, transform 6.5s ease-out;
-}
-
-.spotlight-frame.is-loaded .spotlight-img {
-  transform: scale(1.08);
-}
-
-.spotlight-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(95deg, rgba(7, 8, 13, 0.94) 0%, rgba(7, 8, 13, 0.74) 44%, rgba(7, 8, 13, 0.24) 76%, rgba(7, 8, 13, 0.5) 100%),
-    linear-gradient(0deg, rgba(7, 8, 13, 0.95) 0%, rgba(7, 8, 13, 0.35) 45%, rgba(7, 8, 13, 0.45) 100%);
-}
-
-.spotlight-accent-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 14% 88%, rgba(var(--accent-rgb), 0.26) 0%, transparent 52%);
-  transition: background 600ms ease;
-}
-
-.spotlight-top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.4rem 1.75rem 0;
-}
-
-.spotlight-meta-left {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.spotlight-arrows {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.spotlight-body {
-  position: relative;
-  z-index: 2;
-  max-width: 670px;
-  padding: 3.5rem 2.25rem 2.25rem;
-  transition: opacity 240ms ease, transform 320ms var(--ease-out);
-}
-
-.spotlight-eyebrow {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.spotlight-title {
-  margin: 0 0 0.85rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
-}
-
-.spotlight-desc {
-  margin: 0 0 1.35rem;
-  font-size: 1.04rem;
-  color: #d6dceb;
-  max-width: 56ch;
-}
-
-.spotlight-features {
-  list-style: none;
-  margin: 0 0 1.65rem;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.spotlight-features li {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  padding: 0.34rem 0.74rem;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.065);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: var(--text);
-}
-
-.spotlight-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.spotlight-url-hint {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-left: 0.2rem;
-}
-
-/* Filmstrip Dock */
-.filmstrip {
-  margin-top: 0.9rem;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.film-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.62rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: rgba(14, 17, 26, 0.72);
-  backdrop-filter: blur(10px);
-  text-align: left;
-  overflow: hidden;
-  transition: transform 220ms var(--ease-out), border-color 220ms ease, background 220ms ease;
-}
-
-.film-item:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(22, 26, 39, 0.88);
-}
-
-.film-item.is-active {
-  border-color: rgba(var(--item-accent-rgb), 0.75);
-  background: rgba(var(--item-accent-rgb), 0.11);
-  box-shadow: 0 12px 30px -14px rgba(var(--item-accent-rgb), 0.6);
-}
-
-.film-item::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.5px;
-  background: var(--item-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.film-item.is-active::after {
-  animation: filmProgress var(--spotlight-duration, 3000ms) linear forwards;
-}
-
-.spotlight-section.is-paused .film-item.is-active::after {
-  animation-play-state: paused;
-}
-
-@keyframes filmProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.film-thumb {
-  width: 60px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.film-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.film-num {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  color: var(--item-accent);
-}
-
-.film-name {
-  font-weight: 700;
-  font-size: 0.86rem;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.film-tag {
-  font-size: 0.73rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ==========================================================================
-   Catalog Grid (Editorial 2 + 3 Bento on All, Adaptive When Filtered)
+   Catalog Grid (4-Game 2x2 Showcase, Adaptive When Filtered)
    ========================================================================== */
 
 .catalog-section {
   scroll-margin-top: 90px;
-  margin-bottom: 4.25rem;
+  margin-bottom: 3rem;
 }
 
 .catalog-header {
@@ -1363,20 +1109,12 @@ kbd {
     justify-self: start;
   }
 
-  .filmstrip {
-    grid-template-columns: repeat(4, minmax(170px, 1fr));
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
-    scrollbar-width: thin;
-  }
-
   .games-grid.is-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 740px) {
-  .topbar-nav,
   .live-pill {
     display: none;
   }
@@ -1387,22 +1125,6 @@ kbd {
 
   .page-shell {
     padding: 1.5rem 1rem 3.5rem;
-  }
-
-  .spotlight-frame {
-    min-height: 460px;
-  }
-
-  .spotlight-top {
-    padding: 1rem 1rem 0;
-  }
-
-  .spotlight-body {
-    padding: 2.2rem 1.2rem 1.4rem;
-  }
-
-  .spotlight-url-hint {
-    display: none;
   }
 
   .games-grid,

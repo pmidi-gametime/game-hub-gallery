@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Dynamic ambient atmosphere layer that shifts color per spotlighted/hovered game -->
+  <!-- Dynamic ambient atmosphere layer that shifts color per hovered game -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-primary"></div>
     <div class="ambient-orb orb-secondary"></div>
@@ -39,11 +39,6 @@
           <span class="brand-sub">ORIGINAL BROWSER ARCADE</span>
         </span>
       </a>
-
-      <nav class="topbar-nav" aria-label="Primary navigation">
-        <a href="#catalog" class="nav-link">All Games <span class="nav-count" id="navGameCount">4</span></a>
-        <a href="#spotlight" class="nav-link">Spotlight</a>
-      </nav>
 
       <div class="topbar-actions">
         <span class="live-pill" title="All games launch free in your browser">
@@ -98,68 +93,6 @@
       </div>
     </section>
 
-    <!-- Featured Interactive Spotlight Stage -->
-    <section id="spotlight" class="spotlight-section" aria-label="Featured Game Spotlight">
-      <div class="catalog-header spotlight-header">
-        <div>
-          <p class="section-kicker">SPOTLIGHT SHOWCASE</p>
-          <h2 class="section-title">World Preview</h2>
-        </div>
-      </div>
-
-      <div class="spotlight-frame" id="spotlightFrame">
-        <!-- Artwork Backdrop -->
-        <div class="spotlight-media">
-          <img id="spotlightImg" class="spotlight-img" src="" alt="" />
-          <div class="spotlight-scrim"></div>
-          <div class="spotlight-accent-glow"></div>
-        </div>
-
-        <!-- Stage Top Bar -->
-        <div class="spotlight-top">
-          <div class="spotlight-meta-left">
-            <span class="index-chip" id="spotlightIndex">01 / 04</span>
-            <span class="genre-chip" id="spotlightGenre">Turn-Based Strategy</span>
-            <span class="mode-chip" id="spotlightMode">Tactical Frontier</span>
-          </div>
-          <div class="spotlight-arrows">
-            <button type="button" class="icon-btn" id="prevSpotlightBtn" aria-label="Previous game">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button type="button" class="icon-btn" id="nextSpotlightBtn" aria-label="Next game">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Stage Main Copy -->
-        <div class="spotlight-body">
-          <p class="spotlight-eyebrow" id="spotlightEyebrow"></p>
-          <h2 class="spotlight-title" id="spotlightTitle"></h2>
-          <p class="spotlight-desc" id="spotlightDesc"></p>
-
-          <ul class="spotlight-features" id="spotlightFeatures" aria-label="Key game features"></ul>
-
-          <div class="spotlight-cta-row">
-            <a id="spotlightPlayLink" class="btn btn-primary btn-launch" href="#" target="_blank" rel="noopener noreferrer">
-              <span>Play Now</span>
-              <svg class="arrow-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </a>
-            <button type="button" class="btn btn-secondary" id="spotlightDetailsBtn">
-              Controls &amp; Intel
-            </button>
-            <span class="spotlight-url-hint" id="spotlightDomain"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5-Game Interactive Filmstrip Dock -->
-      <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Select featured game"></div>
-    </section>
-
     <!-- Quick Footer Info -->
     <footer class="site-footer">
       <div class="footer-card">
@@ -177,7 +110,6 @@
           </p>
         </div>
         <div class="footer-shortcuts" aria-label="Keyboard shortcuts">
-          <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Browse</span>
           <span><kbd>R</kbd> Random</span>
           <span><kbd>Esc</kbd> Close Modal</span>
         </div>

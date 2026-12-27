@@ -151,40 +151,13 @@ const FILTERS = [
    State & DOM Elements
    ========================================================================== */
 
-const SPOTLIGHT_DURATION_MS = 3000;
-
-let activeSpotlightIndex = 0;
 let activeFilter = 'all';
+let lastRandomIndex = -1;
 let toastTimer = null;
-let spotlightSwapTimer = null;
-let autoCycleTimer = null;
-let cycleStartedAt = 0;
-let cycleRemainingMs = SPOTLIGHT_DURATION_MS;
-let isSpotlightHovered = false;
-let isModalOpen = false;
 
 const rootEl = document.documentElement;
-const spotlightSection = document.getElementById('spotlight');
-const spotlightFrame = document.getElementById('spotlightFrame');
-const spotlightImg = document.getElementById('spotlightImg');
-const spotlightIndexEl = document.getElementById('spotlightIndex');
-const spotlightGenreEl = document.getElementById('spotlightGenre');
-const spotlightModeEl = document.getElementById('spotlightMode');
-const spotlightEyebrowEl = document.getElementById('spotlightEyebrow');
-const spotlightTitleEl = document.getElementById('spotlightTitle');
-const spotlightDescEl = document.getElementById('spotlightDesc');
-const spotlightFeaturesEl = document.getElementById('spotlightFeatures');
-const spotlightPlayLink = document.getElementById('spotlightPlayLink');
-const spotlightDetailsBtn = document.getElementById('spotlightDetailsBtn');
-const spotlightDomainEl = document.getElementById('spotlightDomain');
-
-const filmstripEl = document.getElementById('filmstrip');
 const filterBarEl = document.getElementById('filterBar');
 const gamesGridEl = document.getElementById('gamesGrid');
-const navGameCountEl = document.getElementById('navGameCount');
-
-const prevBtn = document.getElementById('prevSpotlightBtn');
-const nextBtn = document.getElementById('nextSpotlightBtn');
 const randomGameBtn = document.getElementById('randomGameBtn');
 
 // Modal elements
@@ -212,134 +185,6 @@ function applyAmbientTheme(game) {
   rootEl.style.setProperty('--accent-rgb', game.accentRgb);
   rootEl.style.setProperty('--accent-2-rgb', game.accent2Rgb);
   rootEl.style.setProperty('--accent-ink', game.accentInk);
-}
-
-/* ==========================================================================
-   Spotlight Stage & Filmstrip
-   ========================================================================== */
-
-function renderFilmstrip() {
-  filmstripEl.innerHTML = GAMES.map((game, idx) => `
-    <button
-      type="button"
-      class="film-item ${idx === activeSpotlightIndex ? 'is-active' : ''}"
-      role="tab"
-      aria-selected="${idx === activeSpotlightIndex}"
-      data-index="${idx}"
-      style="--item-accent: ${game.accent}; --item-accent-rgb: ${game.accentRgb};"
-    >
-      <img class="film-thumb" src="${game.image}" alt="" loading="lazy" />
-      <span class="film-text">
-        <span class="film-num">${game.number}</span>
-        <span class="film-name">${game.title}</span>
-        <span class="film-tag">${game.genre}</span>
-      </span>
-    </button>
-  `).join('');
-
-  filmstripEl.querySelectorAll('.film-item').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.index);
-      setSpotlight(idx);
-    });
-  });
-}
-
-function updateSpotlightContent(game, idx) {
-  spotlightIndexEl.textContent = `${game.number} / ${String(GAMES.length).padStart(2, '0')}`;
-  spotlightGenreEl.textContent = game.genre;
-  spotlightModeEl.textContent = game.perspective;
-  spotlightEyebrowEl.textContent = game.eyebrow;
-  spotlightTitleEl.textContent = game.title;
-  spotlightDescEl.textContent = game.shortDesc;
-  spotlightPlayLink.href = game.url;
-  spotlightPlayLink.setAttribute('aria-label', `Play ${game.title} in a new tab`);
-  spotlightDomainEl.textContent = game.domain;
-
-  spotlightFeaturesEl.innerHTML = game.features
-    .map((feat) => `<li>${feat}</li>`)
-    .join('');
-
-  spotlightImg.src = game.image;
-  spotlightImg.alt = `${game.title} key art`;
-
-  spotlightFrame.classList.remove('is-loaded');
-  requestAnimationFrame(() => {
-    spotlightFrame.classList.add('is-loaded');
-  });
-
-  // Update active filmstrip tab and restart 3s progress bar cleanly
-  filmstripEl.querySelectorAll('.film-item').forEach((item, i) => {
-    const active = i === idx;
-    item.classList.remove('is-active');
-    if (active) {
-      void item.offsetWidth;
-      item.classList.add('is-active');
-    }
-    item.setAttribute('aria-selected', String(active));
-  });
-}
-
-function isAutoCyclePaused() {
-  return isSpotlightHovered || isModalOpen || document.hidden;
-}
-
-function syncCyclePauseClass() {
-  spotlightSection.classList.toggle('is-paused', isAutoCyclePaused());
-}
-
-function scheduleAutoCycle(delayMs) {
-  clearTimeout(autoCycleTimer);
-  if (isAutoCyclePaused()) {
-    syncCyclePauseClass();
-    return;
-  }
-  syncCyclePauseClass();
-  cycleStartedAt = performance.now();
-  cycleRemainingMs = delayMs;
-  autoCycleTimer = setTimeout(() => {
-    setSpotlight(activeSpotlightIndex + 1);
-  }, delayMs);
-}
-
-function pauseAutoCycle() {
-  if (autoCycleTimer !== null) {
-    clearTimeout(autoCycleTimer);
-    autoCycleTimer = null;
-    const elapsed = performance.now() - cycleStartedAt;
-    cycleRemainingMs = Math.max(250, cycleRemainingMs - elapsed);
-  }
-  syncCyclePauseClass();
-}
-
-function resumeAutoCycle() {
-  if (isAutoCyclePaused()) return;
-  scheduleAutoCycle(cycleRemainingMs);
-}
-
-function setSpotlight(index, { instant = false } = {}) {
-  const safeIndex = (index + GAMES.length) % GAMES.length;
-  activeSpotlightIndex = safeIndex;
-  const game = GAMES[safeIndex];
-  applyAmbientTheme(game);
-
-  clearTimeout(autoCycleTimer);
-  autoCycleTimer = null;
-  cycleRemainingMs = SPOTLIGHT_DURATION_MS;
-
-  if (instant) {
-    updateSpotlightContent(game, safeIndex);
-    scheduleAutoCycle(SPOTLIGHT_DURATION_MS);
-    return;
-  }
-
-  clearTimeout(spotlightSwapTimer);
-  spotlightFrame.classList.add('is-transitioning');
-  spotlightSwapTimer = setTimeout(() => {
-    updateSpotlightContent(game, safeIndex);
-    spotlightFrame.classList.remove('is-transitioning');
-    scheduleAutoCycle(SPOTLIGHT_DURATION_MS);
-  }, 150);
 }
 
 /* ==========================================================================
@@ -460,10 +305,6 @@ function renderCards() {
     card.addEventListener('pointerenter', () => {
       applyAmbientTheme(game);
     });
-
-    card.addEventListener('pointerleave', () => {
-      applyAmbientTheme(GAMES[activeSpotlightIndex]);
-    });
   });
 
   gamesGridEl.querySelectorAll('.card-intel-btn').forEach((btn) => {
@@ -509,9 +350,6 @@ function openIntelModal(game) {
     )
     .join('');
 
-  isModalOpen = true;
-  pauseAutoCycle();
-
   intelModal.hidden = false;
   intelModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -524,14 +362,12 @@ function openIntelModal(game) {
 
 function closeIntelModal() {
   if (intelModal.hidden) return;
-  isModalOpen = false;
   intelModal.classList.remove('is-open');
   intelModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 
   setTimeout(() => {
     intelModal.hidden = true;
-    resumeAutoCycle();
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
     }
@@ -556,21 +392,26 @@ function pickRandomGame() {
   void randomGameBtn.offsetWidth;
   randomGameBtn.classList.add('is-spinning');
 
-  // Ensure a different game than currently spotlighted
-  let nextIdx = Math.floor(Math.random() * GAMES.length);
-  if (GAMES.length > 1 && nextIdx === activeSpotlightIndex) {
-    nextIdx = (nextIdx + 1) % GAMES.length;
+  // Ensure all cards are visible if a genre filter is active
+  if (activeFilter !== 'all') {
+    activeFilter = 'all';
+    renderFilters();
+    renderCards();
   }
 
-  setSpotlight(nextIdx);
+  let nextIdx = Math.floor(Math.random() * GAMES.length);
+  if (GAMES.length > 1 && nextIdx === lastRandomIndex) {
+    nextIdx = (nextIdx + 1) % GAMES.length;
+  }
+  lastRandomIndex = nextIdx;
+
   const picked = GAMES[nextIdx];
-  showToast(`Up next: ${picked.title} — hit Play Now to launch!`);
+  applyAmbientTheme(picked);
+  showToast(`Surprise pick: ${picked.title} — hit Play Now to launch!`);
 
-  document.getElementById('spotlight').scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  // Also pulse its card if visible
   const card = gamesGridEl.querySelector(`.game-card[data-id="${picked.id}"]`);
   if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     card.classList.remove('is-highlighted');
     void card.offsetWidth;
     card.classList.add('is-highlighted');
@@ -581,13 +422,7 @@ function pickRandomGame() {
    Event Wiring & Initialization
    ========================================================================== */
 
-prevBtn.addEventListener('click', () => setSpotlight(activeSpotlightIndex - 1));
-nextBtn.addEventListener('click', () => setSpotlight(activeSpotlightIndex + 1));
 randomGameBtn.addEventListener('click', pickRandomGame);
-
-spotlightDetailsBtn.addEventListener('click', () => {
-  openIntelModal(GAMES[activeSpotlightIndex]);
-});
 
 modalCloseBtn.addEventListener('click', closeIntelModal);
 intelModal.addEventListener('click', (e) => {
@@ -603,41 +438,12 @@ document.addEventListener('keydown', (e) => {
   if (!intelModal.hidden) return;
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
-  if (e.key === 'ArrowRight') {
-    setSpotlight(activeSpotlightIndex + 1);
-  } else if (e.key === 'ArrowLeft') {
-    setSpotlight(activeSpotlightIndex - 1);
-  } else if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+  if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     pickRandomGame();
   }
 });
 
-spotlightFrame.addEventListener('pointerenter', () => {
-  isSpotlightHovered = true;
-  pauseAutoCycle();
-});
-
-spotlightFrame.addEventListener('pointerleave', () => {
-  isSpotlightHovered = false;
-  resumeAutoCycle();
-});
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    pauseAutoCycle();
-  } else {
-    resumeAutoCycle();
-  }
-});
-
 // Boot
-rootEl.style.setProperty('--spotlight-duration', `${SPOTLIGHT_DURATION_MS}ms`);
-GAMES.forEach((game) => {
-  const preloaded = new Image();
-  preloaded.src = game.image;
-});
-navGameCountEl.textContent = String(GAMES.length);
-renderFilmstrip();
+applyAmbientTheme(GAMES[0]);
 renderFilters();
 renderCards();
-setSpotlight(0, { instant: true });
