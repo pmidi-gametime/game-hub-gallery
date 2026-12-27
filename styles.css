@@ -613,7 +613,7 @@ button {
 .filmstrip {
   margin-top: 0.9rem;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -778,20 +778,9 @@ button {
   gap: 1.25rem;
 }
 
-/* 5-item Bento: 2 spacious wide cards on row 1, 3 balanced cards on row 2 */
+/* 4-item Showcase Grid: balanced 2x2 widescreen cards */
 .games-grid.is-bento {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.games-grid.is-bento .game-card:nth-child(1),
-.games-grid.is-bento .game-card:nth-child(2) {
-  grid-column: span 3;
-}
-
-.games-grid.is-bento .game-card:nth-child(3),
-.games-grid.is-bento .game-card:nth-child(4),
-.games-grid.is-bento .game-card:nth-child(5) {
-  grid-column: span 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Game Card */
@@ -855,9 +844,8 @@ button {
   text-decoration: none;
 }
 
-.games-grid.is-bento .game-card:nth-child(1) .card-media-link,
-.games-grid.is-bento .game-card:nth-child(2) .card-media-link {
-  aspect-ratio: 16 / 8.8;
+.games-grid.is-bento .card-media-link {
+  aspect-ratio: 16 / 9;
 }
 
 .card-img {
@@ -1376,7 +1364,7 @@ kbd {
   }
 
   .filmstrip {
-    grid-template-columns: repeat(5, minmax(170px, 1fr));
+    grid-template-columns: repeat(4, minmax(170px, 1fr));
     overflow-x: auto;
     padding-bottom: 0.35rem;
     scrollbar-width: thin;
@@ -1384,14 +1372,6 @@ kbd {
 
   .games-grid.is-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .games-grid.is-bento .game-card:nth-child(n) {
-    grid-column: span 1;
-  }
-
-  .games-grid.is-bento .game-card:nth-child(5) {
-    grid-column: span 2;
   }
 }
 

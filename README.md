@@ -7,7 +7,6 @@ A static, zero-dependency game hub designed to showcase and launch your Render-h
 2. **Mile 51** — https://mile51.onrender.com/
 3. **Sparrow** — https://sparrow-nzly.onrender.com/
 4. **Hookup** — https://hookup-game.onrender.com/
-5. **Myma** — https://myma-rpg.onrender.com/
 
 ## Deploy to Render (Static Site)
 

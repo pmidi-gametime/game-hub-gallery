@@ -135,39 +135,6 @@ const GAMES = [
     accentRgb: '255, 79, 163',
     accent2Rgb: '64, 224, 240',
     accentInk: '#120610'
-  },
-  {
-    id: 'myma',
-    number: '05',
-    title: 'Myma',
-    eyebrow: 'Pact of the Five Hearths • 3D Playable Beta',
-    url: 'https://myma-rpg.onrender.com/',
-    domain: 'myma-rpg.onrender.com',
-    genre: 'Narrative RPG',
-    categories: ['3D Open World', 'RPG'],
-    perspective: '1st-Person 3D Narrative',
-    shortDesc:
-      'Awaken in a stone cave as Myma the Wayfinder and traverse five fractured biomes of scarcity, quiet mystery, betrayal, and lasting consequence.',
-    fullSummary:
-      'An atmospheric first-person 3D open-world narrative RPG set in the Shattered Ring. Built around exploration, conversation, and meaningful choices rather than twitch combat — light your lantern, read the horizon with your telescope, and navigate the fragile Pact of the Five Hearths.',
-    features: ['5 Fractured Biomes', 'Choices & Consequence', 'Lantern & Dialogue RPG'],
-    highlights: [
-      'Awaken in a twilight cave for a full 3D Shattered Ring narrative playthrough',
-      'Story-first exploration driven by contacts, missions, scarcity, and trust',
-      'Use your lantern, telescope zoom, and day/night cycle to uncover secrets',
-      'Includes 3 Save Slots, procedural audio, and a Quest & Dialog Test Bench'
-    ],
-    controls: [
-      { key: 'WASD / Mouse', action: 'Traverse the Shattered Ring' },
-      { key: 'E / RMB', action: 'Talk to Wayfarers & interact' },
-      { key: 'L / Z / T', action: 'Toggle lantern / Telescope / Day-Night' },
-      { key: 'Esc / Menu', action: 'Inspect map, missions & contacts' }
-    ],
-    image: 'assets/myma.jpg',
-    accent: '#d8b46a',
-    accentRgb: '216, 180, 106',
-    accent2Rgb: '112, 134, 214',
-    accentInk: '#0b0c12'
   }
 ];
 
@@ -416,7 +383,7 @@ function renderFilters() {
 
 function renderCards() {
   const list = getFilteredGames();
-  gamesGridEl.classList.toggle('is-bento', activeFilter === 'all' && list.length === 5);
+  gamesGridEl.classList.toggle('is-bento', activeFilter === 'all' && list.length === 4);
 
   gamesGridEl.innerHTML = list
     .map(
