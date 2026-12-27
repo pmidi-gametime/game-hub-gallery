@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAYABLE WORLDS — Indie Web Game Arcade</title>
+  <meta name="description" content="Explore and play five original browser games — from medieval turn-based strategy and Area 51 night-shift horror to 3D open-world archery, Manhattan brawling, and narrative RPGs." />
+  <meta name="theme-color" content="#07080d" />
+
+  <!-- Crisp inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Cpolygon points='24,18 48,32 24,46' fill='%23f5b942'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic ambient atmosphere layer that shifts color per spotlighted/hovered game -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+    <div class="ambient-grid"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Playable Worlds Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 4.5L19.5 12L5 19.5V4.5Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PLAYABLE WORLDS</span>
+          <span class="brand-sub">ORIGINAL BROWSER ARCADE</span>
+        </span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <a href="#spotlight" class="nav-link">Spotlight</a>
+        <a href="#catalog" class="nav-link">All Games <span class="nav-count" id="navGameCount">5</span></a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="live-pill" title="All games launch free in your browser">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>5 Worlds Live</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-random" id="randomGameBtn" title="Pick a random game (Shortcut: R)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.5" cy="8.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle>
+            <circle cx="8.5" cy="15.5" r="1.25" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.5" cy="15.5" r="1.25" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>Surprise Me</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- Editorial Intro Strip -->
+    <section class="hero-intro" aria-label="Arcade Introduction">
+      <div class="intro-left">
+        <div class="eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>INSTANT PLAY &middot; ZERO DOWNLOADS &middot; OPENS IN NEW TAB</span>
+        </div>
+        <h1 class="hero-heading">Pick a world.<br /><span class="hero-heading-muted">Drop straight in.</span></h1>
+      </div>
+      <p class="intro-copy">
+        Five original web games spanning turn-based medieval conquest, 1994 Area 51 night-shift dread, 3D open-world archery, neon Manhattan brawling, and atmospheric narrative exploration. Click any title to launch immediately in a new tab.
+      </p>
+    </section>
+
+    <!-- Featured Interactive Spotlight Stage -->
+    <section id="spotlight" class="spotlight-section" aria-label="Featured Game Spotlight">
+      <div class="spotlight-frame" id="spotlightFrame">
+        <!-- Artwork Backdrop -->
+        <div class="spotlight-media">
+          <img id="spotlightImg" class="spotlight-img" src="" alt="" />
+          <div class="spotlight-scrim"></div>
+          <div class="spotlight-accent-glow"></div>
+        </div>
+
+        <!-- Stage Top Bar -->
+        <div class="spotlight-top">
+          <div class="spotlight-meta-left">
+            <span class="index-chip" id="spotlightIndex">01 / 05</span>
+            <span class="genre-chip" id="spotlightGenre">Turn-Based Strategy</span>
+            <span class="mode-chip" id="spotlightMode">Tactical Frontier</span>
+          </div>
+          <div class="spotlight-arrows">
+            <button type="button" class="icon-btn" id="prevSpotlightBtn" aria-label="Previous game">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="icon-btn" id="nextSpotlightBtn" aria-label="Next game">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Main Copy -->
+        <div class="spotlight-body">
+          <p class="spotlight-eyebrow" id="spotlightEyebrow"></p>
+          <h2 class="spotlight-title" id="spotlightTitle"></h2>
+          <p class="spotlight-desc" id="spotlightDesc"></p>
+
+          <ul class="spotlight-features" id="spotlightFeatures" aria-label="Key game features"></ul>
+
+          <div class="spotlight-cta-row">
+            <a id="spotlightPlayLink" class="btn btn-primary btn-launch" href="#" target="_blank" rel="noopener noreferrer">
+              <span>Play Now</span>
+              <svg class="arrow-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="spotlightDetailsBtn">
+              Controls &amp; Intel
+            </button>
+            <span class="spotlight-url-hint" id="spotlightDomain"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Game Interactive Filmstrip Dock -->
+      <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Select featured game"></div>
+    </section>
+
+    <!-- Full Catalog Section -->
+    <section id="catalog" class="catalog-section" aria-label="All Playable Games">
+      <div class="catalog-header">
+        <div>
+          <p class="section-kicker">THE COLLECTION</p>
+          <h2 class="section-title">All Playable Games</h2>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter games by genre">
+          <!-- Populated dynamically from app.js -->
+        </div>
+      </div>
+
+      <div class="games-grid is-bento" id="gamesGrid">
+        <!-- Game cards rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Quick Footer Info -->
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-info">
+          <div class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Browser Play Tip</span>
+          </div>
+          <p class="footer-text">
+            Every game runs directly in your browser and opens in a fresh tab so you never lose your place here. Hosted on Render — if a world was asleep, give it ~15 seconds on first load to wake up.
+          </p>
+        </div>
+        <div class="footer-shortcuts" aria-label="Keyboard shortcuts">
+          <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Browse</span>
+          <span><kbd>R</kbd> Random</span>
+          <span><kbd>Esc</kbd> Close Modal</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Game Intel / Controls Modal -->
+  <div class="modal-backdrop" id="intelModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" id="modalPanel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close game details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-hero-scrim"></div>
+        <div class="modal-hero-meta">
+          <span class="genre-chip" id="modalGenre"></span>
+          <span class="mode-chip" id="modalPerspective"></span>
+        </div>
+      </div>
+
+      <div class="modal-content">
+        <p class="modal-eyebrow" id="modalEyebrow"></p>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-summary" id="modalSummary"></p>
+
+        <div class="modal-columns">
+          <div class="modal-col">
+            <h4 class="modal-subhead">What Makes It Tick</h4>
+            <ul class="modal-highlights" id="modalHighlights"></ul>
+          </div>
+          <div class="modal-col">
+            <h4 class="modal-subhead">Quick Controls</h4>
+            <div class="modal-controls" id="modalControls"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="modal-note">Opens in a new browser tab &middot; Free to play</span>
+          <a id="modalPlayLink" class="btn btn-primary btn-launch" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Launch Game</span>
+            <svg class="arrow-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification for Random Game pick -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
