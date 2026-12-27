@@ -459,7 +459,8 @@ button {
    ========================================================================== */
 
 .spotlight-section {
-  margin-bottom: 4.5rem;
+  scroll-margin-top: 90px;
+  margin-bottom: 3.5rem;
 }
 
 .spotlight-frame {
@@ -712,7 +713,8 @@ button {
    ========================================================================== */
 
 .catalog-section {
-  margin-bottom: 4rem;
+  scroll-margin-top: 90px;
+  margin-bottom: 4.25rem;
 }
 
 .catalog-header {

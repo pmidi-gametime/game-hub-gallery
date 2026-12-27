@@ -41,8 +41,8 @@
       </a>
 
       <nav class="topbar-nav" aria-label="Primary navigation">
-        <a href="#spotlight" class="nav-link">Spotlight</a>
         <a href="#catalog" class="nav-link">All Games <span class="nav-count" id="navGameCount">5</span></a>
+        <a href="#spotlight" class="nav-link">Spotlight</a>
       </nav>
 
       <div class="topbar-actions">
@@ -80,8 +80,33 @@
       </p>
     </section>
 
+    <!-- Full Catalog Section -->
+    <section id="catalog" class="catalog-section" aria-label="All Playable Games">
+      <div class="catalog-header">
+        <div>
+          <p class="section-kicker">THE COLLECTION</p>
+          <h2 class="section-title">All Playable Games</h2>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter games by genre">
+          <!-- Populated dynamically from app.js -->
+        </div>
+      </div>
+
+      <div class="games-grid is-bento" id="gamesGrid">
+        <!-- Game cards rendered dynamically -->
+      </div>
+    </section>
+
     <!-- Featured Interactive Spotlight Stage -->
     <section id="spotlight" class="spotlight-section" aria-label="Featured Game Spotlight">
+      <div class="catalog-header spotlight-header">
+        <div>
+          <p class="section-kicker">SPOTLIGHT SHOWCASE</p>
+          <h2 class="section-title">World Preview</h2>
+        </div>
+      </div>
+
       <div class="spotlight-frame" id="spotlightFrame">
         <!-- Artwork Backdrop -->
         <div class="spotlight-media">
@@ -133,24 +158,6 @@
 
       <!-- 5-Game Interactive Filmstrip Dock -->
       <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Select featured game"></div>
-    </section>
-
-    <!-- Full Catalog Section -->
-    <section id="catalog" class="catalog-section" aria-label="All Playable Games">
-      <div class="catalog-header">
-        <div>
-          <p class="section-kicker">THE COLLECTION</p>
-          <h2 class="section-title">All Playable Games</h2>
-        </div>
-
-        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter games by genre">
-          <!-- Populated dynamically from app.js -->
-        </div>
-      </div>
-
-      <div class="games-grid is-bento" id="gamesGrid">
-        <!-- Game cards rendered dynamically -->
-      </div>
     </section>
 
     <!-- Quick Footer Info -->
