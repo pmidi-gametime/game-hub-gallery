@@ -653,11 +653,19 @@ button {
   background: var(--item-accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 320ms var(--ease-out);
 }
 
 .film-item.is-active::after {
-  transform: scaleX(1);
+  animation: filmProgress var(--spotlight-duration, 3000ms) linear forwards;
+}
+
+.spotlight-section.is-paused .film-item.is-active::after {
+  animation-play-state: paused;
+}
+
+@keyframes filmProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .film-thumb {

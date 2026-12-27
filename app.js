@@ -184,12 +184,20 @@ const FILTERS = [
    State & DOM Elements
    ========================================================================== */
 
+const SPOTLIGHT_DURATION_MS = 3000;
+
 let activeSpotlightIndex = 0;
 let activeFilter = 'all';
 let toastTimer = null;
 let spotlightSwapTimer = null;
+let autoCycleTimer = null;
+let cycleStartedAt = 0;
+let cycleRemainingMs = SPOTLIGHT_DURATION_MS;
+let isSpotlightHovered = false;
+let isModalOpen = false;
 
 const rootEl = document.documentElement;
+const spotlightSection = document.getElementById('spotlight');
 const spotlightFrame = document.getElementById('spotlightFrame');
 const spotlightImg = document.getElementById('spotlightImg');
 const spotlightIndexEl = document.getElementById('spotlightIndex');
@@ -293,12 +301,53 @@ function updateSpotlightContent(game, idx) {
     spotlightFrame.classList.add('is-loaded');
   });
 
-  // Update active filmstrip tab
+  // Update active filmstrip tab and restart 3s progress bar cleanly
   filmstripEl.querySelectorAll('.film-item').forEach((item, i) => {
     const active = i === idx;
-    item.classList.toggle('is-active', active);
+    item.classList.remove('is-active');
+    if (active) {
+      void item.offsetWidth;
+      item.classList.add('is-active');
+    }
     item.setAttribute('aria-selected', String(active));
   });
+}
+
+function isAutoCyclePaused() {
+  return isSpotlightHovered || isModalOpen || document.hidden;
+}
+
+function syncCyclePauseClass() {
+  spotlightSection.classList.toggle('is-paused', isAutoCyclePaused());
+}
+
+function scheduleAutoCycle(delayMs) {
+  clearTimeout(autoCycleTimer);
+  if (isAutoCyclePaused()) {
+    syncCyclePauseClass();
+    return;
+  }
+  syncCyclePauseClass();
+  cycleStartedAt = performance.now();
+  cycleRemainingMs = delayMs;
+  autoCycleTimer = setTimeout(() => {
+    setSpotlight(activeSpotlightIndex + 1);
+  }, delayMs);
+}
+
+function pauseAutoCycle() {
+  if (autoCycleTimer !== null) {
+    clearTimeout(autoCycleTimer);
+    autoCycleTimer = null;
+    const elapsed = performance.now() - cycleStartedAt;
+    cycleRemainingMs = Math.max(250, cycleRemainingMs - elapsed);
+  }
+  syncCyclePauseClass();
+}
+
+function resumeAutoCycle() {
+  if (isAutoCyclePaused()) return;
+  scheduleAutoCycle(cycleRemainingMs);
 }
 
 function setSpotlight(index, { instant = false } = {}) {
@@ -307,8 +356,13 @@ function setSpotlight(index, { instant = false } = {}) {
   const game = GAMES[safeIndex];
   applyAmbientTheme(game);
 
+  clearTimeout(autoCycleTimer);
+  autoCycleTimer = null;
+  cycleRemainingMs = SPOTLIGHT_DURATION_MS;
+
   if (instant) {
     updateSpotlightContent(game, safeIndex);
+    scheduleAutoCycle(SPOTLIGHT_DURATION_MS);
     return;
   }
 
@@ -317,6 +371,7 @@ function setSpotlight(index, { instant = false } = {}) {
   spotlightSwapTimer = setTimeout(() => {
     updateSpotlightContent(game, safeIndex);
     spotlightFrame.classList.remove('is-transitioning');
+    scheduleAutoCycle(SPOTLIGHT_DURATION_MS);
   }, 150);
 }
 
@@ -487,6 +542,9 @@ function openIntelModal(game) {
     )
     .join('');
 
+  isModalOpen = true;
+  pauseAutoCycle();
+
   intelModal.hidden = false;
   intelModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -499,12 +557,14 @@ function openIntelModal(game) {
 
 function closeIntelModal() {
   if (intelModal.hidden) return;
+  isModalOpen = false;
   intelModal.classList.remove('is-open');
   intelModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 
   setTimeout(() => {
     intelModal.hidden = true;
+    resumeAutoCycle();
     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
       lastFocusedElement.focus();
     }
@@ -585,7 +645,30 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+spotlightFrame.addEventListener('pointerenter', () => {
+  isSpotlightHovered = true;
+  pauseAutoCycle();
+});
+
+spotlightFrame.addEventListener('pointerleave', () => {
+  isSpotlightHovered = false;
+  resumeAutoCycle();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    pauseAutoCycle();
+  } else {
+    resumeAutoCycle();
+  }
+});
+
 // Boot
+rootEl.style.setProperty('--spotlight-duration', `${SPOTLIGHT_DURATION_MS}ms`);
+GAMES.forEach((game) => {
+  const preloaded = new Image();
+  preloaded.src = game.image;
+});
 navGameCountEl.textContent = String(GAMES.length);
 renderFilmstrip();
 renderFilters();
