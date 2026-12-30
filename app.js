@@ -152,13 +152,10 @@ const FILTERS = [
    ========================================================================== */
 
 let activeFilter = 'all';
-let lastRandomIndex = -1;
-let toastTimer = null;
 
 const rootEl = document.documentElement;
 const filterBarEl = document.getElementById('filterBar');
 const gamesGridEl = document.getElementById('gamesGrid');
-const randomGameBtn = document.getElementById('randomGameBtn');
 
 // Modal elements
 const intelModal = document.getElementById('intelModal');
@@ -173,8 +170,6 @@ const modalSummary = document.getElementById('modalSummary');
 const modalHighlights = document.getElementById('modalHighlights');
 const modalControls = document.getElementById('modalControls');
 const modalPlayLink = document.getElementById('modalPlayLink');
-
-const toastEl = document.getElementById('toast');
 
 /* ==========================================================================
    Theme / Ambient Color Engine
@@ -377,54 +372,8 @@ function closeIntelModal() {
 }
 
 /* ==========================================================================
-   Random Game Roulette ("Surprise Me")
-   ========================================================================== */
-
-function showToast(message) {
-  toastEl.textContent = message;
-  toastEl.classList.add('is-visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toastEl.classList.remove('is-visible');
-  }, 2600);
-}
-
-function pickRandomGame() {
-  randomGameBtn.classList.remove('is-spinning');
-  void randomGameBtn.offsetWidth;
-  randomGameBtn.classList.add('is-spinning');
-
-  // Ensure all cards are visible if a genre filter is active
-  if (activeFilter !== 'all') {
-    activeFilter = 'all';
-    renderFilters();
-    renderCards();
-  }
-
-  let nextIdx = Math.floor(Math.random() * GAMES.length);
-  if (GAMES.length > 1 && nextIdx === lastRandomIndex) {
-    nextIdx = (nextIdx + 1) % GAMES.length;
-  }
-  lastRandomIndex = nextIdx;
-
-  const picked = GAMES[nextIdx];
-  applyAmbientTheme(picked);
-  showToast(`Surprise pick: ${picked.title} — hit Play Now to launch!`);
-
-  const card = gamesGridEl.querySelector(`.game-card[data-id="${picked.id}"]`);
-  if (card) {
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    card.classList.remove('is-highlighted');
-    void card.offsetWidth;
-    card.classList.add('is-highlighted');
-  }
-}
-
-/* ==========================================================================
    Event Wiring & Initialization
    ========================================================================== */
-
-randomGameBtn.addEventListener('click', pickRandomGame);
 
 modalCloseBtn.addEventListener('click', closeIntelModal);
 intelModal.addEventListener('click', (e) => {
@@ -434,14 +383,6 @@ intelModal.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !intelModal.hidden) {
     closeIntelModal();
-    return;
-  }
-
-  if (!intelModal.hidden) return;
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-  if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.altKey) {
-    pickRandomGame();
   }
 });
 
