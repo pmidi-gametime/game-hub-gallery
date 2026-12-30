@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent: #f29f38; --accent-rgb: 242, 159, 56;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mile 51 — Play Free in Browser</title>
+  <meta name="description" content="Play Mile 51 free in your browser — a 1994 first-person Area 51 night-shift survival horror and tactical mystery game." />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Cpolygon points='24,18 48,32 24,46' fill='%23f29f38'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/play.css" />
+</head>
+<body>
+  <div class="theater-shell">
+    <header class="theater-bar">
+      <div class="bar-left">
+        <a href="/" class="back-link" aria-label="Back to All Games">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>All Games</span>
+        </a>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <div class="game-heading">
+          <span class="game-dot" aria-hidden="true"></span>
+          <h1 class="game-name">Mile 51</h1>
+          <span class="game-genre">Survival Horror</span>
+        </div>
+      </div>
+
+      <div class="bar-right">
+        <button type="button" class="bar-btn" id="reloadBtn" title="Reload game">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          <span class="hide-mobile">Reload</span>
+        </button>
+        <button type="button" class="bar-btn bar-btn-accent" id="fullscreenBtn" title="Toggle fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          <span id="fullscreenLabel">Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="theater-stage" id="theaterStage">
+      <div class="stage-loader" id="stageLoader" style="background-image: url('/assets/mile51.jpg');">
+        <div class="loader-card">
+          <div class="loader-spinner" aria-hidden="true"></div>
+          <h2 class="loader-title">Loading Mile 51</h2>
+          <p class="loader-sub">Connecting to the game server — if it was asleep, first load takes about 15 seconds.</p>
+          <a class="loader-direct" href="https://mile51.onrender.com/" target="_blank" rel="noopener noreferrer">Open direct link &#8599;</a>
+        </div>
+      </div>
+
+      <iframe
+        id="gameFrame"
+        class="game-frame"
+        src="https://mile51.onrender.com/"
+        title="Mile 51"
+        allow="fullscreen; autoplay; pointer-lock; gamepad; clipboard-read; clipboard-write"
+        allowfullscreen
+      ></iframe>
+    </main>
+  </div>
+
+  <script src="/play.js"></script>
+</body>
+</html>
