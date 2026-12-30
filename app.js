@@ -5,41 +5,9 @@
 
 const GAMES = [
   {
-    id: 'realms-of-command',
-    number: '01',
-    title: 'Realms of Command',
-    eyebrow: 'A Chronicle of Conquest & Hidden Banners',
-    url: 'realms/',
-    domain: 'arcadegrenade.com/realms/',
-    genre: 'Strategy',
-    categories: ['Strategy'],
-    perspective: 'Turn-Based Tactical',
-    shortDesc:
-      'Expand across procedural 8×8 frontier chunks, hide your unit identities, enlist platoons, and outmaneuver rival empires for Regicide victory.',
-    fullSummary:
-      'A deep turn-based tactical strategy game blending Chess-style Regicide, Stratego hidden banners, Polytopia empire growth, and procedural frontier exploration. Choose from six distinct factions — including Denmark, Romans, and Greeks with Olympian Patrons — manage your war treasury, and commission Supreme Generals.',
-    features: ['6 Factions & Patrons', 'Hidden Units & Regicide', 'Procedural 8×8 Frontier'],
-    highlights: [
-      'Choose from 6 factions with unique tactical strengths and Olympian Patrons',
-      'Conceal unit identities behind hidden banners to ambush advancing foes',
-      'Spend gold each turn to enlist platoons and commission Supreme Generals',
-      'Built-in illustrated Field Guide, War Council battle log, and zoomable map'
-    ],
-    controls: [
-      { key: 'Left Click', action: 'Select tiles, units & enlist platoons' },
-      { key: 'Map Buttons', action: 'Zoom view & snap to castle' },
-      { key: 'Field Guide', action: 'Open tactical reference anytime' },
-      { key: 'Audio Toggle', action: 'Switch ambient war-room sound' }
-    ],
-    image: 'assets/realms-of-command.jpg',
-    accent: '#f0b44c',
-    accentRgb: '240, 180, 76',
-    accent2Rgb: '68, 122, 236',
-    accentInk: '#0a0b0e'
-  },
-  {
     id: 'sparrow',
-    number: '02',
+    number: '01',
+    featured: true,
     title: 'Sparrow',
     eyebrow: 'Bow for Hire • 3D Open-World Archery RPG',
     url: 'sparrow/',
@@ -72,13 +40,13 @@ const GAMES = [
   },
   {
     id: 'hookup',
-    number: '03',
+    number: '02',
     title: 'Hookup',
     eyebrow: '4-Block Manhattan • 3rd-Person Open Sandbox',
     url: 'hookup/',
     domain: 'arcadegrenade.com/hookup/',
     genre: 'Sandbox Brawler',
-    categories: ['3D Open World', 'Sandbox Brawler'],
+    categories: ['3D Open World', 'Sandbox'],
     perspective: '3rd-Person 3D Sandbox',
     shortDesc:
       'Roam 4 enterable Manhattan skyscraper blocks, leap rooftops, dodge yellow cabs, flirt at neon dive bars, or launch anyone across 5th Avenue with zero health bars.',
@@ -104,8 +72,74 @@ const GAMES = [
     accentInk: '#120610'
   },
   {
-    id: 'mile51',
+    id: 'realms-of-command',
+    number: '03',
+    title: 'Realms of Command',
+    eyebrow: 'A Chronicle of Conquest & Hidden Banners',
+    url: 'realms/',
+    domain: 'arcadegrenade.com/realms/',
+    genre: 'Strategy',
+    categories: ['Strategy'],
+    perspective: 'Turn-Based Tactical',
+    shortDesc:
+      'Expand across procedural 8×8 frontier chunks, hide your unit identities, enlist platoons, and outmaneuver rival empires for Regicide victory.',
+    fullSummary:
+      'A deep turn-based tactical strategy game blending Chess-style Regicide, Stratego hidden banners, Polytopia empire growth, and procedural frontier exploration. Choose from six distinct factions — including Denmark, Romans, and Greeks with Olympian Patrons — manage your war treasury, and commission Supreme Generals.',
+    features: ['6 Factions & Patrons', 'Hidden Units & Regicide', 'Procedural 8×8 Frontier'],
+    highlights: [
+      'Choose from 6 factions with unique tactical strengths and Olympian Patrons',
+      'Conceal unit identities behind hidden banners to ambush advancing foes',
+      'Spend gold each turn to enlist platoons and commission Supreme Generals',
+      'Built-in illustrated Field Guide, War Council battle log, and zoomable map'
+    ],
+    controls: [
+      { key: 'Left Click', action: 'Select tiles, units & enlist platoons' },
+      { key: 'Map Buttons', action: 'Zoom view & snap to castle' },
+      { key: 'Field Guide', action: 'Open tactical reference anytime' },
+      { key: 'Audio Toggle', action: 'Switch ambient war-room sound' }
+    ],
+    image: 'assets/realms-of-command.jpg',
+    accent: '#f0b44c',
+    accentRgb: '240, 180, 76',
+    accent2Rgb: '68, 122, 236',
+    accentInk: '#0a0b0e'
+  },
+  {
+    id: 'biome-battles',
     number: '04',
+    title: 'Biome Battles',
+    eyebrow: 'Toy-Box Battle Sandbox • 3D Army Clash',
+    url: 'biome/',
+    domain: 'arcadegrenade.com/biome/',
+    genre: 'Battle Sandbox',
+    categories: ['Sandbox', 'Strategy'],
+    perspective: '3D Auto-Battler',
+    shortDesc:
+      'Paint opposing toy-box armies across a 3D tabletop meadow — pitting Ants, Roman Legions, Tanks, Flamethrowers, T-Rexes, and Unicorns against each other in real time.',
+    fullSummary:
+      'A tactile 3D miniature battle simulator where you click and drag to paint Team Blue vs. Team Red armies using 12 quirky units across Animals, Army, and Mythical rosters. Test counter matchups, launch 6 curated preset scenarios — from Roman Legion vs. WWII Tank to All-12 Biome Chaos — and watch the carnage unfold.',
+    features: ['12 Wild Units & Counters', 'Paint Single, Squad or Swarm', '6 Preset Chaos Battles'],
+    highlights: [
+      'Mix Animals (Ants, Cats, Rats, Ape), Army (Legion, Soldiers, Flamethrower, Tank) & Mythical (T-Rex, Unicorn, Zombie, Cyclops)',
+      'Click and drag directly onto the 3D meadow to paint Single units, Squads, or Swarms',
+      '6 one-click preset clashes including Titans & Tanks Showdown and All-12 Biome Chaos',
+      'Built-in power balance counter, counter-matchup hints, undo, erase & sound toggle'
+    ],
+    controls: [
+      { key: 'Click & Drag', action: 'Paint Team Blue (left) or Team Red (right)' },
+      { key: 'Draw / Erase', action: 'Switch placement tool & brush size' },
+      { key: 'Presets ▾', action: 'Load 6 instant battle scenarios' },
+      { key: 'Start Battle', action: 'Unleash the real-time 3D clash' }
+    ],
+    image: 'assets/biome-battle.jpg',
+    accent: '#38bdf8',
+    accentRgb: '56, 189, 248',
+    accent2Rgb: '74, 222, 128',
+    accentInk: '#06111a'
+  },
+  {
+    id: 'mile51',
+    number: '05',
     title: 'Mile 51',
     eyebrow: 'New Mexico • 1994 • 3.2 Miles from Area 51',
     url: 'mile51/',
@@ -141,10 +175,10 @@ const GAMES = [
 const FILTERS = [
   { id: 'all', label: 'All Worlds' },
   { id: '3D Open World', label: '3D Open World' },
-  { id: 'RPG', label: 'RPG' },
+  { id: 'Sandbox', label: 'Sandbox' },
   { id: 'Strategy', label: 'Strategy' },
-  { id: 'Survival Horror', label: 'Survival Horror' },
-  { id: 'Sandbox Brawler', label: 'Sandbox Brawler' }
+  { id: 'RPG', label: 'RPG' },
+  { id: 'Survival Horror', label: 'Survival Horror' }
 ];
 
 /* ==========================================================================
@@ -223,13 +257,15 @@ function renderFilters() {
 
 function renderCards() {
   const list = getFilteredGames();
-  gamesGridEl.classList.toggle('is-bento', activeFilter === 'all' && list.length === 4);
+  const isFeaturedLayout = activeFilter === 'all' && list.length === 5;
+  gamesGridEl.classList.toggle('is-bento', isFeaturedLayout);
 
   gamesGridEl.innerHTML = list
-    .map(
-      (game) => `
+    .map((game, idx) => {
+      const isFeaturedCard = isFeaturedLayout && idx === 0;
+      return `
       <article
-        class="game-card"
+        class="game-card ${isFeaturedCard ? 'is-featured' : ''}"
         data-id="${game.id}"
         style="--card-accent: ${game.accent}; --card-accent-rgb: ${game.accentRgb}; --card-ink: ${game.accentInk};"
       >
@@ -242,10 +278,13 @@ function renderCards() {
           rel="noopener noreferrer"
           aria-label="Play ${game.title} in a new tab"
         >
-          <img class="card-img" src="${game.image}" alt="${game.title} cover artwork" loading="lazy" />
+          <img class="card-img" src="${game.image}" alt="${game.title} cover artwork" loading="${isFeaturedCard ? 'eager' : 'lazy'}" />
           <div class="card-media-scrim"></div>
           <div class="card-top-badges">
-            <span class="card-num">${game.number}</span>
+            <span class="card-badge-group">
+              <span class="card-num">${game.number}</span>
+              ${isFeaturedCard ? '<span class="card-featured-pill">&#9733; Featured</span>' : ''}
+            </span>
             <span class="card-genre">${game.genre}</span>
           </div>
           <span class="card-hover-play" aria-hidden="true">
@@ -258,7 +297,7 @@ function renderCards() {
           <h3 class="card-title">
             <a href="${game.url}" target="_blank" rel="noopener noreferrer">${game.title}</a>
           </h3>
-          <p class="card-desc">${game.shortDesc}</p>
+          <p class="card-desc">${isFeaturedCard ? game.fullSummary : game.shortDesc}</p>
 
           <div class="card-tags">
             ${game.features.map((f) => `<span class="card-tag">${f}</span>`).join('')}
@@ -284,8 +323,8 @@ function renderCards() {
           </div>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 
   // Wire up magnetic hover glow + live ambient shift + intel buttons

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent: #38bdf8; --accent-rgb: 56, 189, 248;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biome Battles — Arcade Grenade</title>
+  <meta name="description" content="Play Biome Battles free in your browser — a 3D toy-box battle sandbox where you paint opposing armies of animals, soldiers, tanks, and mythical beasts." />
+  <meta name="theme-color" content="#07080d" />
+  <link rel="canonical" href="https://arcadegrenade.com/biome/" />
+  <script>
+    if (location.hostname === 'game-hub-gallery.onrender.com') {
+      location.replace('https://arcadegrenade.com' + location.pathname + location.search + location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='16' y1='20' x2='48' y2='58' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%237cb554'/%3E%3Cstop offset='1' stop-color='%233d6b35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Cpolygon points='24,10 38,10 40,18 22,18' fill='%23a3c977'/%3E%3Cpath d='M38 12H46L50 18V33' fill='none' stroke='%23a3c977' stroke-width='4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Ccircle cx='16.5' cy='14' r='4.8' fill='none' stroke='%23ff7833' stroke-width='3.4'/%3E%3Cline x1='21' y1='14' x2='25' y2='14' stroke='%23ff7833' stroke-width='3.2'/%3E%3Cpolygon points='21,21 41,21 48,29 48,47 40,57 22,57 14,47 14,29' fill='url(%23g)'/%3E%3Crect x='14' y='32' width='34' height='3.6' fill='%2307090e'/%3E%3Crect x='14' y='42.5' width='34' height='3.6' fill='%2307090e'/%3E%3Crect x='29.2' y='21' width='3.6' height='36' fill='%2307090e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/play.css" />
+</head>
+<body>
+  <div class="theater-shell">
+    <header class="theater-bar">
+      <div class="bar-left">
+        <a href="/" class="back-link" aria-label="Back to Arcade Grenade">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Arcade Grenade</span>
+        </a>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <div class="game-heading">
+          <span class="game-dot" aria-hidden="true"></span>
+          <h1 class="game-name">Biome Battles</h1>
+          <span class="game-genre">Battle Sandbox</span>
+        </div>
+      </div>
+
+      <div class="bar-right">
+        <button type="button" class="bar-btn" id="reloadBtn" title="Reload game">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          <span class="hide-mobile">Reload</span>
+        </button>
+        <button type="button" class="bar-btn bar-btn-accent" id="fullscreenBtn" title="Toggle fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          <span id="fullscreenLabel">Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="theater-stage" id="theaterStage" data-mobile-gate="on" data-game-name="Biome Battles" data-game-cover="/assets/biome-battle.jpg">
+      <div class="stage-loader" id="stageLoader" style="background-image: url('/assets/biome-battle.jpg');">
+        <div class="loader-card">
+          <div class="loader-spinner" aria-hidden="true"></div>
+          <h2 class="loader-title">Loading Biome Battles</h2>
+          <p class="loader-sub">Connecting to the game server — if it was asleep, first load takes about 15 seconds.</p>
+        </div>
+      </div>
+
+      <iframe
+        id="gameFrame"
+        class="game-frame"
+        data-src="https://biome-battle.onrender.com/"
+        title="Biome Battles"
+        allow="fullscreen; autoplay; pointer-lock; gamepad; clipboard-read; clipboard-write"
+        allowfullscreen
+      ></iframe>
+    </main>
+  </div>
+
+  <script src="/play.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f7df7bf95c1840f391abc2cd4bb563e2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

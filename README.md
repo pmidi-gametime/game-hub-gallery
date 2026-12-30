@@ -1,12 +1,13 @@
 # Arcade Grenade — Browser Game Armory
 
-A static, zero-dependency game hub for **arcadegrenade.com** showcasing and launching your browser games directly at `/realms/`, `/mile51/`, `/sparrow/`, and `/hookup/`.
+A static, zero-dependency game hub for **arcadegrenade.com** showcasing and launching your browser games directly at `/sparrow/`, `/hookup/`, `/realms/`, `/biome/`, and `/mile51/`.
 
 ## Featured Games
-1. **Realms of Command** — https://arcadegrenade.com/realms/
-2. **Mile 51** — https://arcadegrenade.com/mile51/
-3. **Sparrow** — https://arcadegrenade.com/sparrow/
-4. **Hookup** — https://arcadegrenade.com/hookup/
+1. **Sparrow** *(Featured)* — https://arcadegrenade.com/sparrow/
+2. **Hookup** — https://arcadegrenade.com/hookup/
+3. **Realms of Command** — https://arcadegrenade.com/realms/
+4. **Biome Battles** — https://arcadegrenade.com/biome/
+5. **Mile 51** — https://arcadegrenade.com/mile51/
 
 ## Deploy to Render (Static Site)
 

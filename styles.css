@@ -542,9 +542,66 @@ button {
   gap: 1.25rem;
 }
 
-/* 4-item Showcase Grid: balanced 2x2 widescreen cards */
+/* 5-item Showcase Grid: 1 full-width featured spotlight card + 2x2 grid below */
 .games-grid.is-bento {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.games-grid.is-bento .game-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  border-color: rgba(var(--card-accent-rgb), 0.34);
+  box-shadow:
+    0 24px 64px -26px rgba(0, 0, 0, 0.85),
+    0 0 54px -24px rgba(var(--card-accent-rgb), 0.28);
+}
+
+.games-grid.is-bento .game-card.is-featured .card-media-link {
+  aspect-ratio: auto;
+  min-height: 360px;
+  height: 100%;
+}
+
+.games-grid.is-bento .game-card.is-featured .card-media-scrim {
+  background:
+    linear-gradient(90deg, rgba(7, 9, 14, 0.14) 0%, transparent 55%, rgba(15, 18, 28, 0.86) 100%),
+    linear-gradient(180deg, rgba(7, 9, 14, 0.38) 0%, transparent 38%, rgba(11, 13, 21, 0.65) 100%);
+}
+
+.games-grid.is-bento .game-card.is-featured .card-body {
+  padding: 1.85rem 2rem;
+  justify-content: center;
+}
+
+.games-grid.is-bento .game-card.is-featured .card-title {
+  font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+  margin-bottom: 0.7rem;
+}
+
+.games-grid.is-bento .game-card.is-featured .card-desc {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.card-badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.card-featured-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: var(--card-accent);
+  color: var(--card-ink);
+  box-shadow: 0 6px 18px rgba(var(--card-accent-rgb), 0.45);
 }
 
 /* Game Card */
@@ -1202,6 +1259,21 @@ kbd {
 
   .games-grid.is-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .games-grid.is-bento .game-card.is-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .games-grid.is-bento .game-card.is-featured .card-media-link {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .games-grid.is-bento .game-card.is-featured .card-body {
+    padding: 1.35rem 1.45rem 1.45rem;
   }
 }
 
