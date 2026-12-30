@@ -259,20 +259,6 @@ body {
   line-height: 1.45;
 }
 
-.loader-direct {
-  margin-top: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--accent);
-  text-decoration: none;
-  opacity: 0.9;
-}
-
-.loader-direct:hover {
-  text-decoration: underline;
-  opacity: 1;
-}
-
 @media (max-width: 640px) {
   .game-genre,
   .hide-mobile {
