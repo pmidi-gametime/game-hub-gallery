@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PLAYABLE WORLDS — Game Catalog & Interactive Showcase Logic
+   ARCADE GRENADE — Game Catalog & Interactive Showcase Logic
    Add or edit games right here in the GAMES array!
    ========================================================================== */
 
@@ -38,41 +38,8 @@ const GAMES = [
     accentInk: '#0a0b0e'
   },
   {
-    id: 'mile51',
-    number: '02',
-    title: 'Mile 51',
-    eyebrow: 'New Mexico • 1994 • 3.2 Miles from Area 51',
-    url: 'mile51/',
-    domain: 'arcadegrenade.com/mile51/',
-    genre: 'Survival Horror',
-    categories: ['Survival Horror', '3D Open World'],
-    perspective: '1st-Person Mystery',
-    shortDesc:
-      'Work the midnight shift at a lonely roadside convenience store outside Area 51 — juggling cleanup duties, security feeds, heat visors, and squad orders.',
-    fullSummary:
-      'Step into a 25-day 1994 nocturnal thriller just 3.2 miles from Area 51. What starts as night-shift cleanup and convenience work spirals into a tactical survival mystery with flashlight sweeps, security camera monitoring, a heat-sensory visor, tactical command maps, and AI squad coordination.',
-    features: ['25-Day Shift Arc', 'Heat-Sensory Visor', 'Security Cams & Squad AI'],
-    highlights: [
-      '25 escalating midnight shifts (plus a Day-Jump selector for instant exploration)',
-      'Switch between 5 weapon/utility slots, flashlight sweeps, and reloadable gear',
-      'Monitor perimeter security cameras and scan anomalies with the heat visor',
-      'Issue real-time AI squad commands (Follow, Suppress, Hold) via tactical map'
-    ],
-    controls: [
-      { key: 'LMB / R', action: 'Fire or use gear / Reload' },
-      { key: 'V / C / M', action: 'Heat visor / Cameras / Tactical map' },
-      { key: 'Z / X / B', action: 'Squad orders: Follow, Suppress, Hold' },
-      { key: '1 – 5', action: 'Switch inventory & weapon slots' }
-    ],
-    image: 'assets/mile51.jpg',
-    accent: '#f29f38',
-    accentRgb: '242, 159, 56',
-    accent2Rgb: '66, 178, 196',
-    accentInk: '#090b0d'
-  },
-  {
     id: 'sparrow',
-    number: '03',
+    number: '02',
     title: 'Sparrow',
     eyebrow: 'Bow for Hire • 3D Open-World Archery RPG',
     url: 'sparrow/',
@@ -105,7 +72,7 @@ const GAMES = [
   },
   {
     id: 'hookup',
-    number: '04',
+    number: '03',
     title: 'Hookup',
     eyebrow: '4-Block Manhattan • 3rd-Person Open Sandbox',
     url: 'hookup/',
@@ -135,6 +102,39 @@ const GAMES = [
     accentRgb: '255, 79, 163',
     accent2Rgb: '64, 224, 240',
     accentInk: '#120610'
+  },
+  {
+    id: 'mile51',
+    number: '04',
+    title: 'Mile 51',
+    eyebrow: 'New Mexico • 1994 • 3.2 Miles from Area 51',
+    url: 'mile51/',
+    domain: 'arcadegrenade.com/mile51/',
+    genre: 'Survival Horror',
+    categories: ['Survival Horror', '3D Open World'],
+    perspective: '1st-Person Mystery',
+    shortDesc:
+      'Work the midnight shift at a lonely roadside convenience store outside Area 51 — juggling cleanup duties, security feeds, heat visors, and squad orders.',
+    fullSummary:
+      'Step into a 25-day 1994 nocturnal thriller just 3.2 miles from Area 51. What starts as night-shift cleanup and convenience work spirals into a tactical survival mystery with flashlight sweeps, security camera monitoring, a heat-sensory visor, tactical command maps, and AI squad coordination.',
+    features: ['25-Day Shift Arc', 'Heat-Sensory Visor', 'Security Cams & Squad AI'],
+    highlights: [
+      '25 escalating midnight shifts (plus a Day-Jump selector for instant exploration)',
+      'Switch between 5 weapon/utility slots, flashlight sweeps, and reloadable gear',
+      'Monitor perimeter security cameras and scan anomalies with the heat visor',
+      'Issue real-time AI squad commands (Follow, Suppress, Hold) via tactical map'
+    ],
+    controls: [
+      { key: 'LMB / R', action: 'Fire or use gear / Reload' },
+      { key: 'V / C / M', action: 'Heat visor / Cameras / Tactical map' },
+      { key: 'Z / X / B', action: 'Squad orders: Follow, Suppress, Hold' },
+      { key: '1 – 5', action: 'Switch inventory & weapon slots' }
+    ],
+    image: 'assets/mile51.jpg',
+    accent: '#f29f38',
+    accentRgb: '242, 159, 56',
+    accent2Rgb: '66, 178, 196',
+    accentInk: '#090b0d'
   }
 ];
 
