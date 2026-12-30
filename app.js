@@ -386,6 +386,32 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Mobile banner Share / Copy Link button
+const shareHubBtn = document.getElementById('shareHubBtn');
+if (shareHubBtn) {
+  shareHubBtn.addEventListener('click', async () => {
+    const shareUrl = 'https://arcadegrenade.com/';
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Arcade Grenade', url: shareUrl });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+      } else {
+        window.prompt('Copy link to open on desktop:', shareUrl);
+        return;
+      }
+      shareHubBtn.textContent = 'Link Copied ✓';
+      setTimeout(() => {
+        shareHubBtn.textContent = 'Share / Copy Link';
+      }, 2200);
+    } catch (_err) {
+      // User canceled share sheet
+    }
+  });
+}
+
 // Boot (keep Arcade Grenade molten orange default atmosphere until a card is hovered)
 renderFilters();
 renderCards();

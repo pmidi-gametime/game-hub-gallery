@@ -46,7 +46,7 @@
       </div>
     </header>
 
-    <main class="theater-stage" id="theaterStage">
+    <main class="theater-stage" id="theaterStage" data-mobile-gate="on" data-game-name="Realms of Command" data-game-cover="/assets/realms-of-command.jpg">
       <div class="stage-loader" id="stageLoader" style="background-image: url('/assets/realms-of-command.jpg');">
         <div class="loader-card">
           <div class="loader-spinner" aria-hidden="true"></div>
@@ -75,8 +75,7 @@
         ? origin + '/?room=' + encodeURIComponent(room)
         : origin + '/';
 
-      frame.dataset.reloadUrl = initialUrl;
-      frame.src = initialUrl;
+      window.ArcadeGrenadeTheater.boot(initialUrl);
 
       window.addEventListener('message', (e) => {
         if (e.origin !== origin) return;

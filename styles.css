@@ -1117,31 +1117,70 @@ kbd {
 }
 
 /* ==========================================================================
-   Toast
+   Mobile-Only Desktop Notice Banner
    ========================================================================== */
 
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  z-index: 120;
-  transform: translate(-50%, 16px);
-  opacity: 0;
-  pointer-events: none;
-  padding: 0.65rem 1.15rem;
-  border-radius: var(--radius-pill);
-  background: rgba(15, 19, 30, 0.94);
-  border: 1px solid rgba(var(--accent-rgb), 0.55);
-  color: var(--text);
-  font-size: 0.86rem;
-  font-weight: 500;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-  transition: opacity 220ms ease, transform 260ms var(--ease-out);
+.mobile-notice {
+  display: none;
+  margin-bottom: 1.4rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(var(--brand-orange-rgb), 0.1);
+  border: 1px solid rgba(var(--brand-orange-rgb), 0.4);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
 }
 
-.toast.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.mobile-notice-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+.mobile-notice-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--brand-orange-rgb), 0.18);
+  color: var(--brand-amber);
+}
+
+.mobile-notice-title {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 0.15rem;
+}
+
+.mobile-notice-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+.mobile-notice-btn {
+  padding: 0.46rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(var(--brand-orange-rgb), 0.55);
+  background: rgba(7, 9, 14, 0.72);
+  color: var(--brand-amber);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .mobile-notice {
+    display: flex;
+  }
 }
 
 /* ==========================================================================
