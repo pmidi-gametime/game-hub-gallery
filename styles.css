@@ -176,15 +176,15 @@ button {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: rgba(var(--brand-orange-rgb), 0.14);
-  border: 1px solid rgba(var(--brand-orange-rgb), 0.48);
-  box-shadow: 0 0 24px rgba(var(--brand-orange-rgb), 0.28);
+  background: rgba(124, 181, 84, 0.14);
+  border: 1px solid rgba(124, 181, 84, 0.45);
+  box-shadow: 0 0 24px rgba(124, 181, 84, 0.24);
   transition: transform 220ms var(--ease-out), box-shadow 260ms ease;
 }
 
 .brand:hover .brand-mark {
   transform: scale(1.05);
-  box-shadow: 0 0 30px rgba(var(--brand-orange-rgb), 0.42);
+  box-shadow: 0 0 30px rgba(124, 181, 84, 0.4);
 }
 
 .brand-text {
