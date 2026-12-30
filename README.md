@@ -1,12 +1,12 @@
-# Playable Worlds — Indie Web Game Arcade
+# Arcade Grenade — Browser Game Armory
 
-A static, zero-dependency game hub designed to showcase and launch your Render-hosted web games in new tabs.
+A static, zero-dependency game hub for **arcadegrenade.com** showcasing and launching your browser games directly at `/realms/`, `/mile51/`, `/sparrow/`, and `/hookup/`.
 
 ## Featured Games
-1. **Realms of Command** — https://realms-of-command.onrender.com/
-2. **Mile 51** — https://mile51.onrender.com/
-3. **Sparrow** — https://sparrow-nzly.onrender.com/
-4. **Hookup** — https://hookup-game.onrender.com/
+1. **Realms of Command** — https://arcadegrenade.com/realms/
+2. **Mile 51** — https://arcadegrenade.com/mile51/
+3. **Sparrow** — https://arcadegrenade.com/sparrow/
+4. **Hookup** — https://arcadegrenade.com/hookup/
 
 ## Deploy to Render (Static Site)
 

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PLAYABLE WORLDS — Indie Web Game Arcade</title>
-  <meta name="description" content="Explore and play four original browser games — from medieval turn-based strategy and Area 51 night-shift horror to 3D open-world archery and neon Manhattan brawling." />
-  <meta name="theme-color" content="#07080d" />
+  <title>ARCADE GRENADE — Original Browser Game Armory</title>
+  <meta name="description" content="Pull the pin and drop straight into four original browser games by Arcade Grenade — medieval strategy, 1994 Area 51 survival horror, 3D open-world archery, and neon Manhattan brawling." />
+  <meta name="theme-color" content="#07090e" />
 
-  <!-- Crisp inline SVG favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Cpolygon points='24,18 48,32 24,46' fill='%23f5b942'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3C/svg%3E" />
+  <!-- Crisp Arcade Grenade Play-Pin SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='14' y1='18' x2='50' y2='56' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23ffaa2b'/%3E%3Cstop offset='1' stop-color='%23ff5e1a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Crect x='24' y='8' width='16' height='7' rx='2.5' fill='%23ffaa2b'/%3E%3Cpath d='M40 11.5H47C50 11.5 52 13.5 52 16.5C52 19.5 50 21.5 47 21.5H43' fill='none' stroke='%23ff5e1a' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='14' y='19' width='36' height='37' rx='14' fill='url(%23g)'/%3E%3Cpolygon points='27,29 41,37.5 27,46' fill='%2307090e'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,22 +28,31 @@
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand" aria-label="Playable Worlds Home">
+      <a href="#top" class="brand" aria-label="Arcade Grenade Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M5 4.5L19.5 12L5 19.5V4.5Z" fill="currentColor" />
+          <svg width="23" height="23" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="agBrandGrad" x1="7" y1="9" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffaa2b" />
+                <stop offset="1" stop-color="#ff5e1a" />
+              </linearGradient>
+            </defs>
+            <rect x="12" y="3" width="8" height="4" rx="1.5" fill="#ffaa2b" />
+            <path d="M20 5H24.5C26 5 27 6 27 7.5C27 9 26 10 24.5 10H22" stroke="#ff5e1a" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="7" y="9" width="18" height="19" rx="7" fill="url(#agBrandGrad)" />
+            <polygon points="14,14.5 21,18.5 14,22.5" fill="#07090e" />
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">PLAYABLE WORLDS</span>
-          <span class="brand-sub">ORIGINAL BROWSER ARCADE</span>
+          <span class="brand-name">ARCADE <span class="brand-accent">GRENADE</span></span>
+          <span class="brand-sub">BROWSER GAME ARMORY</span>
         </span>
       </a>
 
       <div class="topbar-actions">
         <span class="live-pill" title="All games launch free in your browser">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>4 Worlds Live</span>
+          <span>4 Games Live</span>
         </span>
         <button type="button" class="btn btn-ghost btn-random" id="randomGameBtn" title="Pick a random game (Shortcut: R)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -66,12 +75,12 @@
       <div class="intro-left">
         <div class="eyebrow">
           <span class="eyebrow-line" aria-hidden="true"></span>
-          <span>INSTANT PLAY &middot; ZERO DOWNLOADS &middot; OPENS IN NEW TAB</span>
+          <span>INSTANT PLAY &middot; ZERO DOWNLOADS &middot; FREE IN BROWSER</span>
         </div>
-        <h1 class="hero-heading">Pick a world.<br /><span class="hero-heading-muted">Drop straight in.</span></h1>
+        <h1 class="hero-heading">Pull the pin.<br /><span class="hero-heading-muted">Drop straight in.</span></h1>
       </div>
       <p class="intro-copy">
-        Four original web games spanning turn-based medieval conquest, 1994 Area 51 night-shift dread, 3D open-world archery, and neon Manhattan brawling. Click any title to launch immediately in a new tab.
+        Four original web games built by Arcade Grenade &mdash; turn-based medieval conquest, 1994 Area 51 night-shift dread, 3D open-world archery, and neon Manhattan brawling. Click any title to launch immediately in a new tab.
       </p>
     </section>
 
@@ -79,7 +88,7 @@
     <section id="catalog" class="catalog-section" aria-label="All Playable Games">
       <div class="catalog-header">
         <div>
-          <p class="section-kicker">THE COLLECTION</p>
+          <p class="section-kicker">THE ARMORY</p>
           <h2 class="section-title">All Playable Games</h2>
         </div>
 

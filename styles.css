@@ -1,11 +1,11 @@
 /* ==========================================================================
-   PLAYABLE WORLDS — Curated Indie Web Game Arcade
+   ARCADE GRENADE — Tactical Obsidian Browser Game Armory
    ========================================================================== */
 
 :root {
-  --bg: #07080d;
-  --bg-elevated: #0e111a;
-  --bg-card: rgba(16, 19, 29, 0.84);
+  --bg: #07090e;
+  --bg-elevated: #0e121b;
+  --bg-card: rgba(15, 18, 28, 0.88);
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
 
@@ -13,12 +13,19 @@
   --text-soft: #b2bacb;
   --text-muted: #7c8599;
 
-  /* Dynamic game palette (updated live by app.js) */
-  --accent: #f0b44c;
-  --accent-2: #4b7cf3;
-  --accent-ink: #0a0b0e;
-  --accent-rgb: 240, 180, 76;
-  --accent-2-rgb: 75, 124, 243;
+  /* Arcade Grenade signature tactical molten-orange brand tokens */
+  --brand-orange: #ff5e1a;
+  --brand-orange-bright: #ff7833;
+  --brand-amber: #ffaa2b;
+  --brand-orange-rgb: 255, 94, 26;
+  --brand-amber-rgb: 255, 170, 43;
+
+  /* Dynamic game ambient palette (subtly shifts on card hover) */
+  --accent: #ff7833;
+  --accent-2: #ffaa2b;
+  --accent-ink: #07090e;
+  --accent-rgb: 255, 94, 26;
+  --accent-2-rgb: 255, 170, 43;
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -119,10 +126,10 @@ button {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, #000 10%, transparent 80%);
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 88% 70% at 50% 18%, #000 12%, transparent 82%);
 }
 
 .noise-overlay {
@@ -164,16 +171,20 @@ button {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent-2-rgb), 0.14));
-  border: 1px solid rgba(var(--accent-rgb), 0.45);
-  color: var(--accent);
-  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.2);
-  transition: border-color 450ms var(--ease-out), color 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+  background: rgba(var(--brand-orange-rgb), 0.14);
+  border: 1px solid rgba(var(--brand-orange-rgb), 0.48);
+  box-shadow: 0 0 24px rgba(var(--brand-orange-rgb), 0.28);
+  transition: transform 220ms var(--ease-out), box-shadow 260ms ease;
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(var(--brand-orange-rgb), 0.42);
 }
 
 .brand-text {
@@ -185,14 +196,18 @@ button {
 .brand-name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.96rem;
-  letter-spacing: 0.08em;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-accent {
+  color: var(--brand-orange-bright);
 }
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
   color: var(--text-muted);
   margin-top: 2px;
 }
@@ -324,17 +339,17 @@ button {
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.045);
-  border-color: var(--border);
-  color: var(--text);
-  padding: 0.48rem 0.95rem;
+  background: rgba(var(--brand-orange-rgb), 0.14);
+  border-color: rgba(var(--brand-orange-rgb), 0.45);
+  color: var(--brand-amber);
+  padding: 0.48rem 0.98rem;
   font-size: 0.84rem;
 }
 
 .btn-ghost:hover {
-  border-color: rgba(var(--accent-rgb), 0.5);
-  background: rgba(var(--accent-rgb), 0.12);
-  color: var(--accent);
+  border-color: var(--brand-orange);
+  background: linear-gradient(135deg, var(--brand-amber), var(--brand-orange));
+  color: #07090e;
 }
 
 .btn-random.is-spinning svg {
@@ -560,10 +575,44 @@ button {
 
 .game-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(var(--card-accent-rgb), 0.55);
+  border-color: rgba(var(--brand-orange-rgb), 0.65);
   box-shadow:
     0 24px 60px -24px rgba(0, 0, 0, 0.85),
-    0 0 44px -18px rgba(var(--card-accent-rgb), 0.35);
+    0 0 46px -18px rgba(var(--brand-orange-rgb), 0.38);
+}
+
+.tactical-corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  z-index: 4;
+  pointer-events: none;
+  border-color: rgba(var(--brand-amber-rgb), 0.45);
+  transition: border-color 220ms ease, transform 240ms var(--ease-out);
+}
+
+.tactical-corner.tl {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid rgba(var(--brand-amber-rgb), 0.45);
+  border-left: 2px solid rgba(var(--brand-amber-rgb), 0.45);
+}
+
+.tactical-corner.tr {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid rgba(var(--brand-amber-rgb), 0.45);
+  border-right: 2px solid rgba(var(--brand-amber-rgb), 0.45);
+}
+
+.game-card:hover .tactical-corner.tl {
+  border-color: var(--brand-orange-bright);
+  transform: translate(-1px, -1px);
+}
+
+.game-card:hover .tactical-corner.tr {
+  border-color: var(--brand-orange-bright);
+  transform: translate(1px, -1px);
 }
 
 .game-card:hover::before {
@@ -627,12 +676,12 @@ button {
 .card-num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.25rem 0.6rem;
+  font-weight: 700;
+  padding: 0.25rem 0.62rem;
   border-radius: var(--radius-pill);
-  background: rgba(8, 10, 16, 0.76);
-  border: 1px solid rgba(var(--card-accent-rgb), 0.55);
-  color: var(--card-accent);
+  background: rgba(7, 9, 14, 0.82);
+  border: 1px solid rgba(var(--brand-orange-rgb), 0.55);
+  color: var(--brand-amber);
   backdrop-filter: blur(8px);
 }
 
@@ -659,8 +708,8 @@ button {
   gap: 0.35rem;
   padding: 0.42rem 0.85rem;
   border-radius: var(--radius-pill);
-  background: var(--card-accent);
-  color: var(--card-ink);
+  background: linear-gradient(135deg, var(--brand-amber), var(--brand-orange));
+  color: #07090e;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -669,7 +718,7 @@ button {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 220ms ease, transform 260ms var(--ease-out);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
 }
 
 .game-card:hover .card-hover-play,
@@ -693,7 +742,7 @@ button {
   font-size: 0.69rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--card-accent);
+  color: var(--brand-orange-bright);
 }
 
 .card-title {
@@ -710,7 +759,7 @@ button {
 }
 
 .card-title a:hover {
-  color: var(--card-accent);
+  color: var(--brand-amber);
 }
 
 .card-desc {
@@ -751,21 +800,21 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.64rem 1.05rem;
+  padding: 0.66rem 1.05rem;
   border-radius: var(--radius-pill);
-  background: var(--card-accent);
-  color: var(--card-ink);
-  font-weight: 700;
+  background: linear-gradient(135deg, var(--brand-amber), var(--brand-orange));
+  color: #07090e;
+  font-weight: 800;
   font-size: 0.88rem;
   text-decoration: none;
   transition: transform 200ms var(--ease-out), filter 200ms ease, box-shadow 220ms ease;
-  box-shadow: 0 10px 26px -10px rgba(var(--card-accent-rgb), 0.7);
+  box-shadow: 0 10px 26px -10px rgba(var(--brand-orange-rgb), 0.8);
 }
 
 .card-play-btn:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 14px 30px -10px rgba(var(--card-accent-rgb), 0.85);
+  box-shadow: 0 14px 32px -10px rgba(var(--brand-orange-rgb), 0.92);
 }
 
 .card-intel-btn {

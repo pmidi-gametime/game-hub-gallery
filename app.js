@@ -238,6 +238,8 @@ function renderCards() {
         data-id="${game.id}"
         style="--card-accent: ${game.accent}; --card-accent-rgb: ${game.accentRgb}; --card-ink: ${game.accentInk};"
       >
+        <span class="tactical-corner tl" aria-hidden="true"></span>
+        <span class="tactical-corner tr" aria-hidden="true"></span>
         <a
           class="card-media-link"
           href="${game.url}"
@@ -443,7 +445,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Boot
-applyAmbientTheme(GAMES[0]);
+// Boot (keep Arcade Grenade molten orange default atmosphere until a card is hovered)
 renderFilters();
 renderCards();
