@@ -58,7 +58,6 @@
       <iframe
         id="gameFrame"
         class="game-frame"
-        src="https://realms-of-command.onrender.com/"
         title="Realms of Command"
         allow="fullscreen; autoplay; pointer-lock; gamepad; clipboard-read; clipboard-write"
         allowfullscreen
@@ -67,5 +66,33 @@
   </div>
 
   <script src="/play.js"></script>
+  <script>
+    (function initRealmsRooms() {
+      const origin = 'https://realms-of-command.onrender.com';
+      const frame = document.getElementById('gameFrame');
+      const room = new URLSearchParams(location.search).get('room');
+      const initialUrl = room
+        ? origin + '/?room=' + encodeURIComponent(room)
+        : origin + '/';
+
+      frame.dataset.reloadUrl = initialUrl;
+      frame.src = initialUrl;
+
+      window.addEventListener('message', (e) => {
+        if (e.origin !== origin) return;
+        if (e.data && e.data.type === 'roc-room') {
+          const url = new URL(location.href);
+          if (e.data.room) {
+            url.searchParams.set('room', e.data.room);
+            frame.dataset.reloadUrl = origin + '/?room=' + encodeURIComponent(e.data.room);
+          } else {
+            url.searchParams.delete('room');
+            frame.dataset.reloadUrl = origin + '/';
+          }
+          history.replaceState({}, '', url.pathname + url.search);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

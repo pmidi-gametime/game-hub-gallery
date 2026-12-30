@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PLAYABLE WORLDS — Full-Screen Embed Controller
+   ARCADE GRENADE — Full-Screen Embed Controller
    ========================================================================== */
 
 (function initTheater() {
@@ -31,7 +31,7 @@
     reloadBtn.addEventListener('click', () => {
       loaderHidden = false;
       if (loader) loader.classList.remove('is-hidden');
-      frame.src = frame.src;
+      frame.src = frame.dataset.reloadUrl || frame.src;
     });
   }
 
