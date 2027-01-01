@@ -9,22 +9,21 @@ const GAMES = [
     number: '01',
     featured: true,
     title: 'Sparrow',
-    eyebrow: 'Bow for Hire • 3D Open-World Archery RPG',
+    eyebrow: 'Bow for Hire • Open-World Archery',
     url: 'sparrow/',
     domain: 'arcadegrenade.com/sparrow/',
-    genre: '3D Archery RPG',
+    genre: 'Archery RPG',
     categories: ['3D Open World', 'RPG'],
-    perspective: '1st-Person 3D RPG',
+    perspective: '1st-Person 3D',
     shortDesc:
-      'Start with a bent homemade willow bow, take contracts across five 3D biomes, and decide whether the Ring remembers you as a Folk Hero or a Notorious Shadow.',
+      'Start deep in the woods with a crooked homemade bow and see where your aim takes you. Explore five biomes, take on bounties and trick-shot duels, load up on crazy bow upgrades, and decide whether to become a folk hero—or go full outlaw and vanish into the shadows.',
     fullSummary:
-      'An expansive first-person 3D open-world archery RPG set across rolling emerald hills, snow-capped pines, and sunlit desert mesas. Hunt boars, complete contracts, master long-range bow craft and melee bow swings, and unlock dark Shadow Cloak powers as your reputation shapes the world.',
-    features: ['5 Seamless 3D Biomes', 'Folk Hero vs. Shadow Path', '3 Save Slots & Gear Craft'],
+      'Start deep in the woods with a crooked homemade bow and see where your aim takes you. Explore five biomes, take on bounties and trick-shot duels, load up on crazy bow upgrades, and decide whether to become a folk hero—or go full outlaw and vanish into the shadows.',
     highlights: [
-      'Real-time 3D stylized open world spanning five distinct wilderness biomes',
-      'Upgrade from a bent Homemade Willow Bow through contracts and hunts',
-      'Fluid archery drawing, melee bow swings, telescope scouting & Shadow Cloak',
-      'Full 3-slot save system, day/night cycle, procedural audio & custom keybinds'
+      'Wander five open-world biomes—from green villages and snowy peaks to desert ruins and swamps',
+      'Start with a crooked homemade willow bow and upgrade into wild shots like explosive arrows',
+      'Take on hunts, bounties, trick-shot duels, cosmic archery trials, and boss fights',
+      'Choose your reputation: become a beloved folk hero or go full outlaw with a Shadow Cloak'
     ],
     controls: [
       { key: 'WASD / Mouse', action: 'Explore 3D world & aim bow' },
@@ -42,22 +41,21 @@ const GAMES = [
     id: 'hookup',
     number: '02',
     title: 'Hookup',
-    eyebrow: '4-Block Manhattan • 3rd-Person Open Sandbox',
+    eyebrow: 'Midnight Manhattan • 3rd-Person Sandbox',
     url: 'hookup/',
     domain: 'arcadegrenade.com/hookup/',
-    genre: 'Sandbox Brawler',
+    genre: 'NYC Brawler',
     categories: ['3D Open World', 'Sandbox'],
-    perspective: '3rd-Person 3D Sandbox',
+    perspective: '3rd-Person Sandbox',
     shortDesc:
-      'Roam 4 enterable Manhattan skyscraper blocks, leap rooftops, dodge yellow cabs, flirt at neon dive bars, or launch anyone across 5th Avenue with zero health bars.',
+      'It’s midnight in Manhattan and every door is open. Grab a drink at a dive bar, try your luck flirting with strangers, climb onto the rooftops, dodge speeding yellow cabs—or pick a fight with mouthy street hecklers and launch them across the avenue.',
     fullSummary:
-      'Pure nocturnal NYC sandbox chaos. Choose to play as a man or a woman, hit The Velvet Tap and O’Malley’s Dive, parkour across skyscrapers, mingle your way to an apartment, or spark absurd physics-driven street brawls across 5th Avenue where nobody has a health bar.',
-    features: ['4 Enterable Skyscraper Blocks', 'Zero-Health Physics Brawling', 'Bars, Rooftops & Cabs'],
+      'It’s midnight in Manhattan and every door is open. Play as a man or a woman, hit The Velvet Tap or O’Malley’s Dive, try your luck flirting with strangers, climb onto the rooftops, dodge speeding yellow cabs—or pick a fight with mouthy street hecklers and launch them across the avenue with zero health bars.',
     highlights: [
-      'Play as Man or Woman — dynamically shaping who flirts with you in bars',
-      'Explore 4 enterable skyscraper blocks plus The Velvet Tap & O’Malley’s Dive',
-      'Jump rooftops, dodge speeding yellow cabs, and interact across the streets',
-      'Arcadey zero-health-bar physics combat with punches, kicks, ducks & dodges'
+      'Play as a man or a woman and hit neon lounges, gritty dive bars, and bustling midnight streets',
+      'Walk right into buildings, climb up to apartments, and leap across Manhattan rooftops',
+      'Flirt over drinks, play goofy arcade minigames, or trade insults with loudmouth street hecklers',
+      'Throw hands in chaotic zero-health-bar brawls where punches send people flying'
     ],
     controls: [
       { key: 'LMB / J · RMB / K', action: 'Left punch & right punch' },
@@ -75,22 +73,21 @@ const GAMES = [
     id: 'realms-of-command',
     number: '03',
     title: 'Realms of Command',
-    eyebrow: 'A Chronicle of Conquest & Hidden Banners',
+    eyebrow: 'Empires, Bluffs & Hidden Armies',
     url: 'realms/',
     domain: 'arcadegrenade.com/realms/',
     genre: 'Strategy',
     categories: ['Strategy'],
-    perspective: 'Turn-Based Tactical',
+    perspective: 'Turn-Based',
     shortDesc:
-      'Expand across procedural 8×8 frontier chunks, hide your unit identities, enlist platoons, and outmaneuver rival empires for Regicide victory.',
+      'Grow an empire, bluff your rivals, and hunt down their Kings. Enemy armies stay hidden behind mystery banners until you scout or clash, the map keeps expanding as you push outward, and anything from mythical bosses to troops going AWOL in Hawaii can flip a match on its head.',
     fullSummary:
-      'A deep turn-based tactical strategy game blending Chess-style Regicide, Stratego hidden banners, Polytopia empire growth, and procedural frontier exploration. Choose from six distinct factions — including Denmark, Romans, and Greeks with Olympian Patrons — manage your war treasury, and commission Supreme Generals.',
-    features: ['6 Factions & Patrons', 'Hidden Units & Regicide', 'Procedural 8×8 Frontier'],
+      'Grow an empire, bluff your rivals, and hunt down their Kings. Enemy armies stay hidden behind mystery banners until you scout or clash, the map keeps expanding as you push outward, and anything from mythical bosses to troops going AWOL in Hawaii can flip a match on its head.',
     highlights: [
-      'Choose from 6 factions with unique tactical strengths and Olympian Patrons',
-      'Conceal unit identities behind hidden banners to ambush advancing foes',
-      'Spend gold each turn to enlist platoons and commission Supreme Generals',
-      'Built-in illustrated Field Guide, War Council battle log, and zoomable map'
+      'Pick from six distinct empires—Vikings, Romans, Greeks, Saxons, Druids, or Puebloans',
+      'Outsmart rivals with Stratego-style hidden banners, spies, ambushes, and Supreme Generals',
+      'Push into an expanding frontier full of underground caves, mythical bosses, and wild twists',
+      'Play solo against bots or drop into instant online rooms with friends'
     ],
     controls: [
       { key: 'Left Click', action: 'Select tiles, units & enlist platoons' },
@@ -115,15 +112,14 @@ const GAMES = [
     categories: ['Sandbox', 'Strategy'],
     perspective: '3D Auto-Battler',
     shortDesc:
-      'Paint opposing toy-box armies across a 3D tabletop meadow — pitting Ants, Roman Legions, Tanks, Flamethrowers, T-Rexes, and Unicorns against each other in real time.',
+      'Ever wondered if a swarm of ants and three unicorns could take down a Roman legion and a tank? Paint two ridiculous armies onto a 3D tabletop battlefield, let them loose, and watch the toy-box mayhem unfold.',
     fullSummary:
-      'A tactile 3D miniature battle simulator where you click and drag to paint Team Blue vs. Team Red armies using 12 quirky units across Animals, Army, and Mythical rosters. Test counter matchups, launch 6 curated preset scenarios — from Roman Legion vs. WWII Tank to All-12 Biome Chaos — and watch the carnage unfold.',
-    features: ['12 Wild Units & Counters', 'Paint Single, Squad or Swarm', '6 Preset Chaos Battles'],
+      'Ever wondered if a swarm of ants and three unicorns could take down a Roman legion and a tank? Paint two ridiculous armies onto a 3D tabletop battlefield, let them loose, and watch the toy-box mayhem unfold.',
     highlights: [
-      'Mix Animals (Ants, Cats, Rats, Ape), Army (Legion, Soldiers, Flamethrower, Tank) & Mythical (T-Rex, Unicorn, Zombie, Cyclops)',
-      'Click and drag directly onto the 3D meadow to paint Single units, Squads, or Swarms',
-      '6 one-click preset clashes including Titans & Tanks Showdown and All-12 Biome Chaos',
-      'Built-in power balance counter, counter-matchup hints, undo, erase & sound toggle'
+      'Pit 12 wild fighters against each other—from Ants, Apes, and Tanks to T-Rexes, Zombies, and Unicorns',
+      'Click and drag right onto the 3D battlefield to brush in single units, squads, or giant swarms',
+      'Jump straight into 6 preset chaos matchups or cook up your own absurd battle',
+      'Watch outnumbered fighters lose their nerve and bolt thanks to real-time morale'
     ],
     controls: [
       { key: 'Click & Drag', action: 'Paint Team Blue (left) or Team Red (right)' },
@@ -141,22 +137,21 @@ const GAMES = [
     id: 'mile51',
     number: '05',
     title: 'Mile 51',
-    eyebrow: 'New Mexico • 1994 • 3.2 Miles from Area 51',
+    eyebrow: '1994 • Right Outside Area 51',
     url: 'mile51/',
     domain: 'arcadegrenade.com/mile51/',
     genre: 'Survival Horror',
     categories: ['Survival Horror', '3D Open World'],
     perspective: '1st-Person Mystery',
     shortDesc:
-      'Work the midnight shift at a lonely roadside convenience store outside Area 51 — juggling cleanup duties, security feeds, heat visors, and squad orders.',
+      'Congrats on landing the graveyard shift at a lonely roadside convenience store right outside Area 51. Ring up weird late-night customers, mop up messes you probably shouldn’t ask about, keep an eye on the desert, and try to make it to sunrise with your sanity intact.',
     fullSummary:
-      'Step into a 25-day 1994 nocturnal thriller just 3.2 miles from Area 51. What starts as night-shift cleanup and convenience work spirals into a tactical survival mystery with flashlight sweeps, security camera monitoring, a heat-sensory visor, tactical command maps, and AI squad coordination.',
-    features: ['25-Day Shift Arc', 'Heat-Sensory Visor', 'Security Cams & Squad AI'],
+      'Congrats on landing the graveyard shift at a lonely roadside convenience store right outside Area 51. Ring up weird late-night customers, mop up messes you probably shouldn’t ask about, keep an eye on the desert, and try to make it to sunrise with your sanity intact.',
     highlights: [
-      '25 escalating midnight shifts (plus a Day-Jump selector for instant exploration)',
-      'Switch between 5 weapon/utility slots, flashlight sweeps, and reloadable gear',
-      'Monitor perimeter security cameras and scan anomalies with the heat visor',
-      'Issue real-time AI squad commands (Follow, Suppress, Hold) via tactical map'
+      'Survive escalating graveyard shifts right down the road from Area 51 (or jump straight to any night)',
+      'Juggle late-night store chores with creepy desert encounters and flashlight sweeps',
+      'Keep tabs on perimeter cameras and spot what shouldn’t be there with a heat visor',
+      'Coordinate your AI squad on the fly when things go sideways outside'
     ],
     controls: [
       { key: 'LMB / R', action: 'Fire or use gear / Reload' },
@@ -173,12 +168,12 @@ const GAMES = [
 ];
 
 const FILTERS = [
-  { id: 'all', label: 'All Worlds' },
-  { id: '3D Open World', label: '3D Open World' },
+  { id: 'all', label: 'All Games' },
+  { id: '3D Open World', label: 'Open World' },
   { id: 'Sandbox', label: 'Sandbox' },
   { id: 'Strategy', label: 'Strategy' },
   { id: 'RPG', label: 'RPG' },
-  { id: 'Survival Horror', label: 'Survival Horror' }
+  { id: 'Survival Horror', label: 'Horror' }
 ];
 
 /* ==========================================================================
@@ -288,7 +283,7 @@ function renderCards() {
             <span class="card-genre">${game.genre}</span>
           </div>
           <span class="card-hover-play" aria-hidden="true">
-            Play in New Tab &#8599;
+            Launch &#8599;
           </span>
         </a>
 
@@ -298,10 +293,6 @@ function renderCards() {
             <a href="${game.url}" target="_blank" rel="noopener noreferrer">${game.title}</a>
           </h3>
           <p class="card-desc">${isFeaturedCard ? game.fullSummary : game.shortDesc}</p>
-
-          <div class="card-tags">
-            ${game.features.map((f) => `<span class="card-tag">${f}</span>`).join('')}
-          </div>
 
           <div class="card-actions">
             <a
@@ -318,7 +309,7 @@ function renderCards() {
               </svg>
             </a>
             <button type="button" class="card-intel-btn" data-intel="${game.id}">
-              Intel
+              More Info
             </button>
           </div>
         </div>
