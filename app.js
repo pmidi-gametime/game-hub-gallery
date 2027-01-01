@@ -5,9 +5,41 @@
 
 const GAMES = [
   {
-    id: 'sparrow',
+    id: 'biome-battles',
     number: '01',
     featured: true,
+    title: 'Biome Battles',
+    eyebrow: 'Toy-Box Battle Sandbox • 3D Army Clash',
+    url: 'biome/',
+    domain: 'arcadegrenade.com/biome/',
+    genre: 'Battle Sandbox',
+    categories: ['Sandbox', 'Strategy'],
+    perspective: '3D Auto-Battler',
+    shortDesc:
+      'Ever wondered if a swarm of ants and three unicorns could take down a Roman legion and a tank? Paint two ridiculous armies onto a 3D tabletop battlefield, let them loose, and watch the toy-box mayhem unfold.',
+    fullSummary:
+      'Ever wondered if a swarm of ants and three unicorns could take down a Roman legion and a tank? Paint two ridiculous armies onto a 3D tabletop battlefield, let them loose, and watch the toy-box mayhem unfold.',
+    highlights: [
+      'Pit 12 wild fighters against each other—from Ants, Apes, and Tanks to T-Rexes, Zombies, and Unicorns',
+      'Click and drag right onto the 3D battlefield to brush in single units, squads, or giant swarms',
+      'Jump straight into 6 preset chaos matchups or cook up your own absurd battle',
+      'Watch outnumbered fighters lose their nerve and bolt thanks to real-time morale'
+    ],
+    controls: [
+      { key: 'Click & Drag', action: 'Paint Team Blue (left) or Team Red (right)' },
+      { key: 'Draw / Erase', action: 'Switch placement tool & brush size' },
+      { key: 'Presets ▾', action: 'Load 6 instant battle scenarios' },
+      { key: 'Start Battle', action: 'Unleash the real-time 3D clash' }
+    ],
+    image: 'assets/biome-battle.jpg',
+    accent: '#38bdf8',
+    accentRgb: '56, 189, 248',
+    accent2Rgb: '74, 222, 128',
+    accentInk: '#06111a'
+  },
+  {
+    id: 'sparrow',
+    number: '02',
     title: 'Sparrow',
     eyebrow: 'Bow for Hire • Open-World Archery',
     url: 'sparrow/',
@@ -36,38 +68,6 @@ const GAMES = [
     accentRgb: '66, 214, 141',
     accent2Rgb: '240, 184, 76',
     accentInk: '#06120c'
-  },
-  {
-    id: 'hookup',
-    number: '02',
-    title: 'Hookup',
-    eyebrow: 'Midnight Manhattan • 3rd-Person Sandbox',
-    url: 'hookup/',
-    domain: 'arcadegrenade.com/hookup/',
-    genre: 'NYC Brawler',
-    categories: ['3D Open World', 'Sandbox'],
-    perspective: '3rd-Person Sandbox',
-    shortDesc:
-      'It’s midnight in Manhattan and every door is open. Grab a drink at a dive bar, try your luck flirting with strangers, climb onto the rooftops, dodge speeding yellow cabs—or pick a fight with mouthy street hecklers and launch them across the avenue.',
-    fullSummary:
-      'It’s midnight in Manhattan and every door is open. Play as a man or a woman, hit The Velvet Tap or O’Malley’s Dive, try your luck flirting with strangers, climb onto the rooftops, dodge speeding yellow cabs—or pick a fight with mouthy street hecklers and launch them across the avenue with zero health bars.',
-    highlights: [
-      'Play as a man or a woman and hit neon lounges, gritty dive bars, and bustling midnight streets',
-      'Walk right into buildings, climb up to apartments, and leap across Manhattan rooftops',
-      'Flirt over drinks, play goofy arcade minigames, or trade insults with loudmouth street hecklers',
-      'Throw hands in chaotic zero-health-bar brawls where punches send people flying'
-    ],
-    controls: [
-      { key: 'LMB / J · RMB / K', action: 'Left punch & right punch' },
-      { key: 'F / C / Q', action: 'Kick / Duck / Dodge' },
-      { key: 'E', action: 'Flirt, drink & interact in bars' },
-      { key: 'WASD / Space', action: 'Roam streets & leap rooftops' }
-    ],
-    image: 'assets/hookup.jpg',
-    accent: '#ff4fa3',
-    accentRgb: '255, 79, 163',
-    accent2Rgb: '64, 224, 240',
-    accentInk: '#120610'
   },
   {
     id: 'realms-of-command',
@@ -102,36 +102,36 @@ const GAMES = [
     accentInk: '#0a0b0e'
   },
   {
-    id: 'biome-battles',
+    id: 'hookup',
     number: '04',
-    title: 'Biome Battles',
-    eyebrow: 'Toy-Box Battle Sandbox • 3D Army Clash',
-    url: 'biome/',
-    domain: 'arcadegrenade.com/biome/',
-    genre: 'Battle Sandbox',
-    categories: ['Sandbox', 'Strategy'],
-    perspective: '3D Auto-Battler',
+    title: 'Hookup',
+    eyebrow: 'Midnight Manhattan • 3rd-Person Sandbox',
+    url: 'hookup/',
+    domain: 'arcadegrenade.com/hookup/',
+    genre: 'NYC Brawler',
+    categories: ['3D Open World', 'Sandbox'],
+    perspective: '3rd-Person Sandbox',
     shortDesc:
-      'Ever wondered if a swarm of ants and three unicorns could take down a Roman legion and a tank? Paint two ridiculous armies onto a 3D tabletop battlefield, let them loose, and watch the toy-box mayhem unfold.',
+      'It’s midnight in Manhattan and every door is open. Grab a drink at a dive bar, try your luck flirting with strangers, climb onto the rooftops, dodge speeding yellow cabs—or pick a fight with mouthy street hecklers and launch them across the avenue.',
     fullSummary:
-      'Ever wondered if a swarm of ants and three unicorns could take down a Roman legion and a tank? Paint two ridiculous armies onto a 3D tabletop battlefield, let them loose, and watch the toy-box mayhem unfold.',
+      'It’s midnight in Manhattan and every door is open. Play as a man or a woman, hit The Velvet Tap or O’Malley’s Dive, try your luck flirting with strangers, climb onto the rooftops, dodge speeding yellow cabs—or pick a fight with mouthy street hecklers and launch them across the avenue with zero health bars.',
     highlights: [
-      'Pit 12 wild fighters against each other—from Ants, Apes, and Tanks to T-Rexes, Zombies, and Unicorns',
-      'Click and drag right onto the 3D battlefield to brush in single units, squads, or giant swarms',
-      'Jump straight into 6 preset chaos matchups or cook up your own absurd battle',
-      'Watch outnumbered fighters lose their nerve and bolt thanks to real-time morale'
+      'Play as a man or a woman and hit neon lounges, gritty dive bars, and bustling midnight streets',
+      'Walk right into buildings, climb up to apartments, and leap across Manhattan rooftops',
+      'Flirt over drinks, play goofy arcade minigames, or trade insults with loudmouth street hecklers',
+      'Throw hands in chaotic zero-health-bar brawls where punches send people flying'
     ],
     controls: [
-      { key: 'Click & Drag', action: 'Paint Team Blue (left) or Team Red (right)' },
-      { key: 'Draw / Erase', action: 'Switch placement tool & brush size' },
-      { key: 'Presets ▾', action: 'Load 6 instant battle scenarios' },
-      { key: 'Start Battle', action: 'Unleash the real-time 3D clash' }
+      { key: 'LMB / J · RMB / K', action: 'Left punch & right punch' },
+      { key: 'F / C / Q', action: 'Kick / Duck / Dodge' },
+      { key: 'E', action: 'Flirt, drink & interact in bars' },
+      { key: 'WASD / Space', action: 'Roam streets & leap rooftops' }
     ],
-    image: 'assets/biome-battle.jpg',
-    accent: '#38bdf8',
-    accentRgb: '56, 189, 248',
-    accent2Rgb: '74, 222, 128',
-    accentInk: '#06111a'
+    image: 'assets/hookup.jpg',
+    accent: '#ff4fa3',
+    accentRgb: '255, 79, 163',
+    accent2Rgb: '64, 224, 240',
+    accentInk: '#120610'
   },
   {
     id: 'mile51',
